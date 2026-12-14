@@ -54,7 +54,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent2),#9ef7d6
 .btns{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
 
 /* hero visual */
-.visual{position:relative;height:520px}
+.visual{position:relative;height:560px}
 .card-float{position:absolute;background:linear-gradient(180deg,rgba(19,27,42,.95),rgba(13,19,30,.95));border:1px solid var(--line2);border-radius:18px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
 .chart-card{top:0;right:0;left:40px;height:290px;padding:22px 24px}
 .chart-card .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
@@ -73,7 +73,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--accent2),#9ef7d6
 .odds div{flex:1;border-radius:10px;padding:9px 12px;font-size:13px;display:flex;justify-content:space-between}
 .odds .yes{background:rgba(62,224,168,.12);color:var(--accent2)}
 .odds .no{background:rgba(255,107,107,.1);color:var(--red)}
-.stat-card{right:0;top:372px;width:210px;z-index:3;padding:18px 20px;animation:float 7s 1s ease-in-out infinite}
+.stat-card{right:0;top:400px;width:200px;z-index:3;padding:18px 20px;animation:float 7s 1s ease-in-out infinite}
 .stat-card .lbl{font-size:12px;color:var(--muted)}
 .stat-card .v{font-size:22px;font-weight:600;margin-top:2px}
 .dots{display:flex;gap:6px;margin-top:12px}
