@@ -19,3 +19,10 @@
 
   var y=document.getElementById('y'); if(y){ try{ y.textContent=new Date().getFullYear(); }catch(e){} }
 })();
+(function(){
+  var b=document.querySelectorAll('.theme-btn');
+  b.forEach(function(x){x.addEventListener('click',function(){
+    var r=document.documentElement, t=r.getAttribute('data-theme')==='light'?'dark':'light';
+    r.setAttribute('data-theme',t); try{localStorage.setItem('zmc-theme',t);}catch(e){}
+  });});
+})();

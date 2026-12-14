@@ -337,3 +337,56 @@ footer.site{border-top:1px solid var(--line);padding:70px 0 40px;margin-top:120p
 .layer:hover{border-color:rgba(62,224,168,.45)}
 @media(max-width:980px){.cov3{grid-template-columns:1fr}.app{transform:none}.bf-items{justify-content:flex-start}}
 @media(max-width:760px){.float-badge.b1{left:8px}.float-badge.b2{right:8px}.map-card{padding:18px 14px 12px}.map-note{margin-left:0}}
+
+/* language + theme switch */
+.tools{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.lang a{font-size:12px!important;font-weight:600;padding:6px 10px!important;color:var(--muted)!important;width:auto!important}
+.lang a.on{background:var(--accent);color:#04130d!important}
+.theme-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:none;color:var(--text);cursor:pointer;display:grid;place-items:center}
+.theme-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .sun{display:none}
+html[data-theme=light] .theme-btn .sun{display:block}
+html[data-theme=light] .theme-btn .moon{display:none}
+@media(max-width:760px){.tools{padding:12px 0}}
+
+/* ===== light theme ===== */
+html[data-theme=light]{
+  --bg:#f6f8fb;--bg2:#eef2f7;--panel:#ffffff;--panel2:#ffffff;--line:#e1e6ee;--line2:#cfd7e3;
+  --text:#0e1726;--muted:#4a5568;--dim:#7a8597;--accent:#14b886;--accent2:#0f9e74;--accent3:#0b7d5c;--red:#e04848;
+}
+html[data-theme=light] body{background:var(--bg)}
+html[data-theme=light] header.site.scrolled{background:rgba(246,248,251,.88)}
+html[data-theme=light] .hero::before{background:radial-gradient(700px 420px at 78% 30%,rgba(20,184,134,.14),transparent 70%),radial-gradient(600px 400px at 10% 90%,rgba(80,120,255,.08),transparent 70%)}
+html[data-theme=light] .grid-bg{opacity:.6}
+html[data-theme=light] h1 em{background:linear-gradient(100deg,#0b7d5c,#14b886 50%,#0f9e74);-webkit-background-clip:text;background-clip:text}
+html[data-theme=light] .pill,html[data-theme=light] .float-badge{background:rgba(255,255,255,.92)}
+html[data-theme=light] .card-float,html[data-theme=light] .mock,html[data-theme=light] .app,html[data-theme=light] .stack,html[data-theme=light] .layer,html[data-theme=light] .model,html[data-theme=light] .card{background:#fff;box-shadow:0 20px 50px -30px rgba(14,23,38,.25)}
+html[data-theme=light] .mini,html[data-theme=light] .seg b,html[data-theme=light] .module,html[data-theme=light] .contact-card{background:#fff}
+html[data-theme=light] .seg b{background:var(--bg2)}
+html[data-theme=light] .seg b.on,html[data-theme=light] .odds .yes{background:rgba(20,184,134,.12);color:var(--accent3)}
+html[data-theme=light] .odds .no{background:rgba(224,72,72,.08)}
+html[data-theme=light] .about-art{background:radial-gradient(circle at 30% 20%,#dff3ec 0%,#eef4fa 60%,#f6f8fb 100%)}
+html[data-theme=light] .about-art .tag{background:rgba(255,255,255,.85)}
+html[data-theme=light] .map-card{background:radial-gradient(ellipse at 30% 0%,#e6f4ef,#ffffff 70%)}
+html[data-theme=light] .worldmap .land circle{fill:#c4cfdd}
+html[data-theme=light] .benefit{background:rgba(20,184,134,.07)}
+html[data-theme=light] .cta-band{background:linear-gradient(120deg,#e3f6ef,#eaf1fb 60%,#f2f5fb);border-color:rgba(20,184,134,.35)}
+html[data-theme=light] .step .n{-webkit-text-stroke:1px #b8c3d3}
+html[data-theme=light] .btn.primary{color:#fff;background:var(--accent3)}
+html[data-theme=light] .btn.primary:hover{background:var(--accent2)}
+html[data-theme=light] .nav .cta{color:#fff!important;background:var(--accent3)}
+html[data-theme=light] .buy{color:#fff;background:var(--accent3)}
+html[data-theme=light] .lang a.on{color:#fff!important;background:var(--accent3)}
+html[data-theme=light] .brand img{background:#0b0f17;border-radius:12px;padding:3px}
+html[data-theme=light] .foot-logo{background:#0b0f17;border-radius:18px;padding:10px;margin:0}
+html[data-theme=light] .code{box-shadow:0 30px 70px -40px rgba(14,23,38,.4)}
+html[data-theme=light] .stack-foot,html[data-theme=light] .eyebrow,html[data-theme=light] .model .tag-l,html[data-theme=light] .brandmark{color:var(--accent3)}
+html[data-theme=light] .eyebrow::before{background:var(--accent3)}
+html[data-theme=light] .ic{background:rgba(20,184,134,.1)}
+html[data-theme=light] .ic svg{stroke:var(--accent3)}
+html[data-theme=light] .card:hover,html[data-theme=light] .model:hover,html[data-theme=light] .module:hover{border-color:rgba(20,184,134,.5)}
+html[data-theme=light] .doc p,html[data-theme=light] .doc li{color:#2d3748}
+html[data-theme=light] .bf-items div{color:#2d3748}
+html[data-theme=light] .chart-card .big small,html[data-theme=light] .facts a,html[data-theme=light] .doc a,html[data-theme=light] .benefit a{color:var(--accent3)}
+html[data-theme=light] .nav nav.open{background:rgba(246,248,251,.98)}
