@@ -245,6 +245,12 @@ function init(){
     if(matchMedia('(pointer:coarse)').matches){['touchstart','scroll','pointerdown'].forEach(function(ev){addEventListener(ev,load3d,{once:true,passive:true});});}
     else{near(hv,load3d);}
   }
+  var s3=document.querySelectorAll('.s3d[data-scene]');
+  if(s3.length&&!(navigator.connection&&navigator.connection.saveData)){
+    var l3=false;function loadS(){if(l3)return;l3=true;var sc=document.createElement('script');sc.src='/scenes3d.js';sc.async=true;document.body.appendChild(sc);}
+    if(matchMedia('(pointer:coarse)').matches){['touchstart','scroll','pointerdown'].forEach(function(ev){addEventListener(ev,loadS,{once:true,passive:true});});}
+    else{[].forEach.call(s3,function(el){near(el,loadS);});}
+  }
   var band=document.querySelector('.cta-band');if(band){near(band,function(){wave(band);});}
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}

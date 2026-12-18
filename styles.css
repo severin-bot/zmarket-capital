@@ -774,3 +774,18 @@ header.site .nav{position:relative;z-index:45}
 .more-card h3 span{color:var(--accent2);transition:transform .3s}
 .more-card:hover h3 span{transform:translateX(6px)}
 @media(max-width:700px){.hv.hv3d-on .market-card{bottom:-34px;left:-6px}}
+/* sub page 3D scenes (scenes3d.js) */
+.sub-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.s3d{position:relative;height:420px}
+.s3d-c{position:absolute;inset:-8% -10%;width:120%;height:116%;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.s3d.s3d-on .s3d-c{opacity:1}
+.s3d-ph{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,rgba(62,224,168,.22),transparent 65%);filter:blur(10px);transition:opacity 1s}
+.s3d.s3d-on .s3d-ph{opacity:.5}
+.stack-wrap{position:relative}
+.s3d-stack{position:absolute;inset:0;height:auto;z-index:1;pointer-events:none}
+.stack-wrap .stack{transition:opacity .8s ease}
+.stack-wrap:has(.s3d-on) .stack{opacity:0}
+.stack-wrap .s3d-stack .s3d-c{inset:-14% -14%;width:128%;height:128%}
+@media(max-width:980px){.sub-grid{grid-template-columns:1fr;gap:10px}.s3d{height:320px}}
+@media(max-width:700px){.s3d{height:270px}}
+@media(max-width:980px){.sub-grid .s3d .s3d-c{inset:0 -4%;width:108%;height:100%}}
