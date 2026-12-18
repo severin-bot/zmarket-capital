@@ -588,3 +588,13 @@ html[data-theme=light] .hv-glow{opacity:.7}
 }
 @media (prefers-reduced-motion:reduce){.ttrack{animation:none}.hv-desk{transform:none}}
 #contact{padding-bottom:10px}
+
+/* platform page v2 */
+.module{display:flex;gap:16px;align-items:flex-start;position:relative;overflow:hidden}
+.module .ic.sm{flex:0 0 40px;width:40px;height:40px;border-radius:11px;margin:2px 0 0}
+.module .ic.sm svg{width:20px;height:20px}
+.module:hover .ic.sm{background:rgba(62,224,168,.18)}
+.app-wrap .hv-glow{inset:-6% -6% -10% -6%;z-index:-1}
+#modules+.cta-sec{padding-top:0}
+html[data-theme=light] .cta-shot::after{display:none}
+html[data-theme=light] .cta-shot{border-color:rgba(14,23,38,.12);box-shadow:0 -20px 60px -30px rgba(14,23,38,.35)}
