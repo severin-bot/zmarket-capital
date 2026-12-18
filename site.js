@@ -46,3 +46,9 @@
 
   var y=document.getElementById('y'); if(y){ try{ y.textContent=new Date().getFullYear(); }catch(e){} }
 })();
+(function(){
+  if(!window.matchMedia||!window.matchMedia('(hover:hover)').matches) return;
+  document.querySelectorAll('.card,.model').forEach(function(c){
+    c.addEventListener('pointermove',function(e){ var r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+  });
+})();
