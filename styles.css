@@ -753,3 +753,4 @@ html[data-theme=light] .principles li{background:#fff}
 /* the header itself must not have a backdrop filter: it would make the fixed mobile menu panel size to the header (menu did not open after scrolling) */
 header.site,header.site.scrolled{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .mpanel{top:0;padding-top:90px}
+header.site .nav{position:relative;z-index:45}
