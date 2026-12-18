@@ -598,3 +598,37 @@ html[data-theme=light] .hv-glow{opacity:.7}
 #modules+.cta-sec{padding-top:0}
 html[data-theme=light] .cta-shot::after{display:none}
 html[data-theme=light] .cta-shot{border-color:rgba(14,23,38,.12);box-shadow:0 -20px 60px -30px rgba(14,23,38,.35)}
+
+/* ===== 3D layer (fx3d.js) ===== */
+.fx-wave{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0;opacity:0;animation:fxin 1.6s .2s ease forwards}
+@keyframes fxin{to{opacity:1}}
+.hero.has-fx .grid-bg{opacity:.18}
+.hero-inner,.hero .topics{z-index:1}
+.hero .topics{position:relative;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html[data-theme=light] .fx-wave{mix-blend-mode:multiply}
+/* hero product composition follows the pointer in depth */
+.hv{--px:0;--py:0}
+.hv-desk{transform:perspective(1600px) rotateY(calc(-9deg + var(--px) * 10deg)) rotateX(calc(3deg - var(--py) * 8deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.hero:hover .hv-desk{transform:perspective(1600px) rotateY(calc(-6deg + var(--px) * 10deg)) rotateX(calc(2deg - var(--py) * 8deg))}
+.hv-phone{translate:calc(var(--px) * -26px) calc(var(--py) * -20px);transition:translate .4s ease-out}
+.hv .market-card{translate:calc(var(--px) * 34px) calc(var(--py) * 26px);transition:translate .4s ease-out}
+.hv-glow{translate:calc(var(--px) * -14px) calc(var(--py) * -10px)}
+.app-wrap{--px:0;--py:0}
+.app-wrap .app{transform:perspective(1400px) rotateY(calc(-6deg + var(--px) * 10deg)) rotateX(calc(3deg - var(--py) * 8deg))}
+.app-wrap:hover .app{transform:perspective(1400px) rotateY(calc(var(--px) * 8deg)) rotateX(calc(var(--py) * -6deg))}
+.app-wrap .float-badge{translate:calc(var(--px) * 22px) calc(var(--py) * 16px);transition:translate .4s ease-out}
+/* scroll depth + tilt */
+.fx-depth{transform-origin:50% 100%;will-change:rotate,scale,translate}
+.fx-tilt{transition:rotate .25s ease-out,transform .3s,border-color .3s;will-change:rotate}
+/* globe */
+.about-art.gl svg{display:none}
+.about-art.gl{background:radial-gradient(circle at 50% 46%,rgba(62,224,168,.16) 0%,rgba(20,50,74,.55) 34%,#0b1220 58%,#070a11 100%)}
+.about-art.gl::before{content:"";position:absolute;left:50%;top:50%;width:76%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 80px 10px rgba(62,224,168,.10),inset 0 0 60px rgba(62,224,168,.08);pointer-events:none}
+.fx-globe{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.fx-globe:active{cursor:grabbing}
+.about-art .tag{z-index:2}
+html[data-theme=light] .about-art.gl{background:radial-gradient(circle at 50% 46%,rgba(20,184,134,.14) 0%,#e8f1f6 40%,#f6f8fb 100%)}
+html[data-theme=light] .about-art.gl::before{box-shadow:0 0 70px 6px rgba(20,184,134,.10),inset 0 0 50px rgba(20,184,134,.06)}
+@media (prefers-reduced-motion:reduce){.fx-wave{animation:none;opacity:1}}
+.hero .btn.ghost{background:rgba(7,10,17,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html[data-theme=light] .hero .btn.ghost{background:rgba(255,255,255,.7)}
