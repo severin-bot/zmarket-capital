@@ -238,6 +238,13 @@ function init(){
   var hero=document.querySelector('.hero');if(hero){near(hero,function(){wave(hero);});}
   var art=document.querySelector('.about-art');if(art){near(art,function(){globe(art);});}
   var map=document.querySelector('.map-card');if(map&&map.querySelector('.worldmap')){near(map,function(){globe(map);});}
+  var hv=document.querySelector('.hero .hv');
+  if(hv&&!(navigator.connection&&navigator.connection.saveData)){
+    var h3=false;function load3d(){if(h3)return;h3=true;var sc=document.createElement('script');sc.src='/hero3d.js';sc.async=true;document.body.appendChild(sc);}
+    /* touch devices: load the 3D scene on the first touch or scroll so the first paint stays fast; mouse devices: once the page is idle */
+    if(matchMedia('(pointer:coarse)').matches){['touchstart','scroll','pointerdown'].forEach(function(ev){addEventListener(ev,load3d,{once:true,passive:true});});}
+    else{near(hv,load3d);}
+  }
   var band=document.querySelector('.cta-band');if(band){near(band,function(){wave(band);});}
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}

@@ -754,3 +754,11 @@ html[data-theme=light] .principles li{background:#fff}
 header.site,header.site.scrolled{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .mpanel{top:0;padding-top:90px}
 header.site .nav{position:relative;z-index:45}
+/* real 3D hero scene (hero3d.js, three.js) */
+.hv3d{position:absolute;left:-4%;top:-12%;width:112%;height:126%;pointer-events:none;z-index:2;opacity:0;transition:opacity 1s ease}
+.hv.hv3d-on .hv3d{opacity:1}
+.hv .hv-desk,.hv .hv-phone{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.hv.hv3d-on .hv-desk,.hv.hv3d-on .hv-phone{opacity:0;pointer-events:none}
+.hv .market-card{z-index:4}
+@media(max-width:980px){.hv3d{left:-6%;right:-6%;width:112%;top:-8%;height:116%}}
+.hv.hv3d-on .market-card{bottom:-6px;left:-28px}

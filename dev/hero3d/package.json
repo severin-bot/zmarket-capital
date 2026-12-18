@@ -1,0 +1,1 @@
+{"name":"zmc-hero3d","private":true,"scripts":{"build":"esbuild main.js --bundle --minify --format=iife --target=es2019 --outfile=../../hero3d.js"},"devDependencies":{"esbuild":"^0.24.0","three":"^0.171.0"}}
