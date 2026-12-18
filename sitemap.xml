@@ -61,7 +61,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/solutions"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/solutions"/>
     <lastmod>2026-12-18</lastmod>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.zmarketcapital.com/de/solutions</loc>
@@ -70,7 +70,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/solutions"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/solutions"/>
     <lastmod>2026-12-18</lastmod>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.zmarketcapital.com/es/solutions</loc>
@@ -79,7 +79,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/solutions"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/solutions"/>
     <lastmod>2026-12-18</lastmod>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.zmarketcapital.com/how-it-works</loc>
@@ -88,7 +88,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/how-it-works"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/how-it-works"/>
     <lastmod>2026-12-18</lastmod>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.zmarketcapital.com/de/how-it-works</loc>
@@ -97,7 +97,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/how-it-works"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/how-it-works"/>
     <lastmod>2026-12-18</lastmod>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.zmarketcapital.com/es/how-it-works</loc>
@@ -106,7 +106,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/how-it-works"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/how-it-works"/>
     <lastmod>2026-12-18</lastmod>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.zmarketcapital.com/company</loc>
@@ -142,7 +142,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/contact"/>
     <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.zmarketcapital.com/de/contact</loc>
@@ -151,7 +151,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/contact"/>
     <lastmod>2026-12-18</lastmod>
-    <priority>0.7</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.zmarketcapital.com/es/contact</loc>
@@ -159,6 +159,195 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/contact"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/contact"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/ice-barcelona</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/ice-barcelona"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/ice-barcelona"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/ice-barcelona"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/ice-barcelona"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/ice-barcelona</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/ice-barcelona"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/ice-barcelona"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/ice-barcelona"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/ice-barcelona"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/ice-barcelona</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/ice-barcelona"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/ice-barcelona"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/ice-barcelona"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/ice-barcelona"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/whitepaper</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/whitepaper"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/whitepaper"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/whitepaper"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/whitepaper"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/whitepaper</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/whitepaper"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/whitepaper"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/whitepaper"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/whitepaper"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/whitepaper</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/whitepaper"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/whitepaper"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/whitepaper"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/whitepaper"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/security</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/security"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/security"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/security"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/security"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/security</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/security"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/security"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/security"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/security"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/security</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/security"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/security"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/security"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/security"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/blog"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/blog"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/blog"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/blog"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/blog"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/blog"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/blog/what-is-a-white-label-prediction-market</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/blog/what-is-a-white-label-prediction-market"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/blog/what-is-a-white-label-prediction-market"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/blog/what-is-a-white-label-prediction-market"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/blog/what-is-a-white-label-prediction-market"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/blog/what-is-a-white-label-prediction-market</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/blog/what-is-a-white-label-prediction-market"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/blog/what-is-a-white-label-prediction-market"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/blog/what-is-a-white-label-prediction-market"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/blog/what-is-a-white-label-prediction-market"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/blog/what-is-a-white-label-prediction-market</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/blog/what-is-a-white-label-prediction-market"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/blog/what-is-a-white-label-prediction-market"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/blog/what-is-a-white-label-prediction-market"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/blog/what-is-a-white-label-prediction-market"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/blog/prediction-markets-vs-sports-betting</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/blog/prediction-markets-vs-sports-betting"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/blog/prediction-markets-vs-sports-betting"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/blog/prediction-markets-vs-sports-betting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/blog/prediction-markets-vs-sports-betting"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/blog/prediction-markets-vs-sports-betting</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/blog/prediction-markets-vs-sports-betting"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/blog/prediction-markets-vs-sports-betting"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/blog/prediction-markets-vs-sports-betting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/blog/prediction-markets-vs-sports-betting"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/blog/prediction-markets-vs-sports-betting</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/blog/prediction-markets-vs-sports-betting"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/blog/prediction-markets-vs-sports-betting"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/blog/prediction-markets-vs-sports-betting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/blog/prediction-markets-vs-sports-betting"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/blog/integrated-or-standalone-launch</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/blog/integrated-or-standalone-launch"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/blog/integrated-or-standalone-launch"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/blog/integrated-or-standalone-launch"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/blog/integrated-or-standalone-launch"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/blog/integrated-or-standalone-launch</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/blog/integrated-or-standalone-launch"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/blog/integrated-or-standalone-launch"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/blog/integrated-or-standalone-launch"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/blog/integrated-or-standalone-launch"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/blog/integrated-or-standalone-launch</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/blog/integrated-or-standalone-launch"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/blog/integrated-or-standalone-launch"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/blog/integrated-or-standalone-launch"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/blog/integrated-or-standalone-launch"/>
     <lastmod>2026-12-18</lastmod>
     <priority>0.7</priority>
   </url>
