@@ -773,3 +773,4 @@ header.site .nav{position:relative;z-index:45}
 .more-card h3{display:flex;justify-content:space-between;align-items:center;font-size:20px}
 .more-card h3 span{color:var(--accent2);transition:transform .3s}
 .more-card:hover h3 span{transform:translateX(6px)}
+@media(max-width:700px){.hv.hv3d-on .market-card{bottom:-34px;left:-6px}}

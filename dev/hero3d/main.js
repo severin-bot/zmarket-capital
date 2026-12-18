@@ -147,7 +147,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = camera.aspect < 1.05 ? 34 : 28;
+    camera.fov = (window.innerWidth < 760 || camera.aspect < 1.05) ? 38 : 28;
     camera.updateProjectionMatrix();
   }
   size();
