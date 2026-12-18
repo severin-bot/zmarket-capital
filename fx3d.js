@@ -125,7 +125,7 @@ function globe(box){
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);
     if(light()){gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}else{gl.blendFunc(gl.ONE,gl.ONE);}
     gl.uniform1f(u.t,t);gl.uniform1f(u.ry,ry);gl.uniform1f(u.rx,rx);gl.uniform1f(u.asp,c.width/c.height);
-    gl.uniform1f(u.px,d*(c.clientWidth<420?.85:1.05));gl.uniform1f(u.sz,.6);gl.uniform1f(u.lt,light()?1:0);
+    gl.uniform1f(u.px,d*(c.clientWidth<420?.85:1.05));gl.uniform1f(u.sz,box.classList.contains('map-card')?.8:.6);gl.uniform1f(u.lt,light()?1:0);
     gl.drawArrays(gl.POINTS,0,cnt);
   });
   L.kick();window.addEventListener('resize',L.kick);
@@ -159,9 +159,82 @@ function tilt(){
     hv.style.setProperty('--px',((ev.clientX-r.left)/r.width-.5).toFixed(3));hv.style.setProperty('--py',((ev.clientY-r.top)/r.height-.5).toFixed(3));});
     hero.addEventListener('pointerleave',function(){hv.style.setProperty('--px',0);hv.style.setProperty('--py',0);});}
 }
+
+/* ---------- more motion: 3D word reveal, flip-ins, live odds, timeline, progress, cursor light ---------- */
+function words(){
+  if(REDUCE)return;
+  document.querySelectorAll('h1,main h2').forEach(function(h){
+    var kids=[].slice.call(h.childNodes),i=0,frag=document.createDocumentFragment(),last=null,gap=true;
+    function add(node){
+      if(!gap&&last){last.appendChild(node);return;}
+      var w=document.createElement('span');w.className='w';var inner=document.createElement('i');inner.style.setProperty('--i',i++);inner.appendChild(node);w.appendChild(inner);frag.appendChild(w);last=inner;gap=false;
+    }
+    function text(str,proto){str.split(/(\s+)/).forEach(function(part){if(!part)return;
+      if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(' '));gap=true;return;}
+      if(proto){var e=proto.cloneNode(false);e.textContent=part;add(e);}else{add(document.createTextNode(part));}});}
+    kids.forEach(function(n){
+      if(n.nodeType===3){text(n.textContent,null);}
+      else if(n.nodeName==='BR'){frag.appendChild(n);gap=true;}
+      else if(n.childNodes.length===1&&n.firstChild.nodeType===3){text(n.textContent,n);}
+      else{add(n);}
+    });
+    h.textContent='';h.appendChild(frag);h.classList.add('w3d');
+  });
+}
+function odds(){
+  var sets=[];
+  document.querySelectorAll('.market-card,.mini,.app-main').forEach(function(c){
+    var y=c.querySelector('.odds .yes b,.row .y'),n=c.querySelector('.odds .no b,.row .n'),b=c.querySelector('.bar span');
+    if(!y||!n)return;var m=/(\d+)%/.exec(y.textContent);if(!m)return;
+    sets.push({c:c,y:y,n:n,b:b,v:+m[1],shown:+m[1]});
+  });
+  if(!sets.length||REDUCE)return;
+  function setTxt(el,v){el.textContent=el.textContent.replace(/\d+%/,v+'%');}
+  function step(){
+    var vh=window.innerHeight;
+    sets.forEach(function(o){var r=o.c.getBoundingClientRect();if(r.bottom<0||r.top>vh||Math.random()<.35)return;
+      var d=(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*3)),nv=Math.max(18,Math.min(84,o.v+d));if(nv===o.v)return;
+      var from=o.v;o.v=nv;o.c.classList.remove('up','down');void o.c.offsetWidth;o.c.classList.add(nv>from?'up':'down');
+      var t0=performance.now();(function anim(now){var k=Math.min(1,(now-t0)/600),cur=Math.round(from+(nv-from)*k);setTxt(o.y,cur);setTxt(o.n,100-cur);if(k<1)requestAnimationFrame(anim);})(t0);
+      if(o.b){o.b.style.width=nv+'%';}
+    });
+  }
+  setInterval(function(){if(!document.hidden)step();},1700);
+}
+function timeline(){
+  var st=document.querySelector('.steps');if(!st)return;
+  var items=[].slice.call(st.querySelectorAll('.step'));st.classList.add('fx-line');
+  function upd(){var r=st.getBoundingClientRect(),vh=window.innerHeight,p=Math.max(0,Math.min(1,(vh*.85-r.top)/(vh*.55)));
+    st.style.setProperty('--prog',p.toFixed(3));items.forEach(function(it,i){it.classList.toggle('lit',p>=i/(items.length)+.02);});}
+  window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+}
+function chrome(){
+  var bar=document.createElement('div');bar.className='fx-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+  function upd(){var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform='scaleX('+(h>0?window.scrollY/h:0).toFixed(4)+')';}
+  window.addEventListener('scroll',upd,{passive:true});upd();
+  if(!FINE||REDUCE)return;
+  var g=document.createElement('div');g.className='fx-cursor';g.setAttribute('aria-hidden','true');document.body.appendChild(g);
+  var tx=-999,ty=-999,x=-999,y=-999,run=false;
+  function tick(){x+=(tx-x)*.12;y+=(ty-y)*.12;g.style.transform='translate3d('+(x-300)+'px,'+(y-300)+'px,0)';if(Math.abs(tx-x)+Math.abs(ty-y)>.5){requestAnimationFrame(tick);}else{run=false;}}
+  window.addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;g.style.opacity=1;if(!run){run=true;requestAnimationFrame(tick);}},{passive:true});
+  document.addEventListener('pointerleave',function(){g.style.opacity=0;});
+}
+function stageParallax(){
+  if(!FINE||REDUCE)return;
+  document.querySelectorAll('.stage').forEach(function(st){
+    var mon=st.querySelector('.monitor'),ph=st.querySelector('.phone');
+    st.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      if(mon){mon.style.translate=(x*-14).toFixed(1)+'px '+(y*-10).toFixed(1)+'px';}
+      if(ph){ph.style.translate=(x*26).toFixed(1)+'px '+(y*18).toFixed(1)+'px';ph.style.rotate='y '+(x*14).toFixed(1)+'deg';}});
+    st.addEventListener('pointerleave',function(){if(mon){mon.style.translate='';}if(ph){ph.style.translate='';ph.style.rotate='';}});
+  });
+}
 function init(){
   var hero=document.querySelector('.hero');if(hero){wave(hero);}
   var art=document.querySelector('.about-art');if(art){globe(art);}
+  var map=document.querySelector('.map-card');if(map&&map.querySelector('.worldmap')){globe(map);}
+  var band=document.querySelector('.cta-band');if(band){wave(band);}
+  words();odds();timeline();chrome();stageParallax();
   depth();tilt();
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
