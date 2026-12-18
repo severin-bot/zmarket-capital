@@ -1,24 +1,219 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.zmarketcapital.com/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/de/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/es/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/platform</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/de/platform</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/es/platform</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/terms</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/de/terms</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/es/terms</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/privacy</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/de/privacy</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/es/privacy</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/cookies</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/de/cookies</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/es/cookies</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/disclaimer</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/de/disclaimer</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/es/disclaimer</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/legal-notice</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/de/legal-notice</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://www.zmarketcapital.com/es/legal-notice</loc><lastmod>2026-12-15</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.zmarketcapital.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/platform</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/platform"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/platform"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/platform"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/platform"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/platform</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/platform"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/platform"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/platform"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/platform"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/platform</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/platform"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/platform"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/platform"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/platform"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/company</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/company"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/company"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/company"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/company"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/company</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/company"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/company"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/company"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/company"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/company</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/company"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/company"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/company"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/company"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/terms"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/terms"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/terms"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/privacy"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/privacy"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/privacy"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/cookies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/cookies"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/cookies"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/cookies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/cookies"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/cookies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/cookies"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/cookies"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/cookies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/cookies"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/cookies</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/cookies"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/cookies"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/cookies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/cookies"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/disclaimer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/disclaimer"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/disclaimer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/disclaimer"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/disclaimer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/disclaimer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/disclaimer"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/legal-notice</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/legal-notice"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/de/legal-notice</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/legal-notice"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.zmarketcapital.com/es/legal-notice</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.zmarketcapital.com/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.zmarketcapital.com/de/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.zmarketcapital.com/es/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.zmarketcapital.com/legal-notice"/>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.3</priority>
+  </url>
 </urlset>

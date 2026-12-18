@@ -229,13 +229,16 @@ function stageParallax(){
     st.addEventListener('pointerleave',function(){if(mon){mon.style.translate='';}if(ph){ph.style.translate='';ph.style.rotate='';}});
   });
 }
+function idle(fn){var go=function(){('requestIdleCallback' in window)?requestIdleCallback(fn,{timeout:1200}):setTimeout(fn,200);};if(document.readyState==='complete'){go();}else{window.addEventListener('load',go,{once:true});}}
+function near(el,fn){if(!('IntersectionObserver' in window)){idle(fn);return;}var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();idle(fn);}},{rootMargin:'400px 0px'});io.observe(el);}
 function init(){
-  var hero=document.querySelector('.hero');if(hero){wave(hero);}
-  var art=document.querySelector('.about-art');if(art){globe(art);}
-  var map=document.querySelector('.map-card');if(map&&map.querySelector('.worldmap')){globe(map);}
-  var band=document.querySelector('.cta-band');if(band){wave(band);}
   words();odds();timeline();chrome();stageParallax();
   depth();tilt();
+  /* WebGL scenes start after the page has loaded and only when close to the viewport, so first paint and input stay fast on phones */
+  var hero=document.querySelector('.hero');if(hero){near(hero,function(){wave(hero);});}
+  var art=document.querySelector('.about-art');if(art){near(art,function(){globe(art);});}
+  var map=document.querySelector('.map-card');if(map&&map.querySelector('.worldmap')){near(map,function(){globe(map);});}
+  var band=document.querySelector('.cta-band');if(band){near(band,function(){wave(band);});}
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();
