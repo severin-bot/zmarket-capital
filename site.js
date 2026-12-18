@@ -28,14 +28,8 @@
 
   var links=document.querySelectorAll('[data-sec]');
   function mark(k){ links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-sec')===k); }); }
-  if(/\/platform\/?$/.test(location.pathname)){ mark('platform'); }
-  else if(/\/company\/?$/.test(location.pathname)){ mark('company'); }
-  else if('IntersectionObserver' in window){
-    var secs=['solutions','how','about','faq'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
-    var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) mark(e.target.id==='about'?'company':e.target.id); }); },{rootMargin:'-45% 0px -50% 0px'});
-    secs.forEach(function(s){ io2.observe(s); });
-    window.addEventListener('scroll', function(){ if(window.scrollY<200) mark(''); }, {passive:true});
-  }
+  var seg=(location.pathname.replace(/\/$/,'').split('/').pop()||'').replace(/\.html$/,'');
+  if(['platform','company','solutions','how-it-works','contact'].indexOf(seg)>-1){ mark(seg); }
 
   var els=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
