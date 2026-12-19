@@ -6,6 +6,8 @@ import {
   ACESFilmicToneMapping, PMREMGenerator, DirectionalLight, PointLight, Color, Vector2, MathUtils
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { ExtrudeGeometry, Vector3 } from 'three';
+import { MARK_D, markShape } from './mark.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 (function () {
@@ -56,6 +58,18 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
   function ready() { if (--pending === 0) { box.classList.add('hv3d-on'); if (!running) frame(performance.now()); } }
 
   var root = new Group(); scene.add(root);
+
+  // ----- the ZMARKET mark behind the devices: its five pieces fly together once during the intro -----
+  var markG = new Group(); markG.position.set(0.1, 2.5, -1.4); markG.scale.setScalar(0.3); scene.add(markG);
+  var mFace = new MeshPhysicalMaterial({ color: 0x007968, metalness: 0.3, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05, emissive: 0x007968, emissiveIntensity: 0.3 });
+  var mSide = new MeshPhysicalMaterial({ color: 0x04463a, metalness: 0.15, roughness: 0.35, emissive: 0x032e26, emissiveIntensity: 0.6 });
+  var mParts = MARK_D.map(function (d, i) {
+    var g = new ExtrudeGeometry(markShape(d), { depth: 0.34, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.03, bevelSegments: 4, curveSegments: 1 });
+    g.translate(0, 0, -0.17); g.computeBoundingBox(); var c = new Vector3(); g.boundingBox.getCenter(c);
+    var mesh = new Mesh(g, [mFace, mSide]); markG.add(mesh);
+    var dir = c.lengthSq() < 0.01 ? new Vector3(0, -1, 0) : c.clone().setZ(0).normalize();
+    return { m: mesh, dir: dir, delay: [0.1, 0.25, 0.25, 0, 0.4][i] };
+  });
 
   // ----- laptop -----
   var laptop = new Group(); root.add(laptop);
@@ -193,6 +207,17 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
       no.position.y = 3.15 + Math.sin(t * 1.1 + 2) * 0.12; no.rotation.y = -0.35 + Math.sin(t * 0.7 + 1) * 0.55; no.rotation.x = 0.2;
       yes.scale.setScalar(e); no.scale.setScalar(e);
     }
+
+    // mark assembles in the first ~2 s, then floats gently
+    mParts.forEach(function (p) {
+      var k = reduce ? 1 : MathUtils.clamp((t - 0.15 - p.delay) / 1.5, 0, 1), q = 1 - Math.pow(1 - k, 4), off = 1 - q;
+      p.m.position.set(p.dir.x * off * 9, p.dir.y * off * 9, off * 6);
+      p.m.rotation.set(off * 1.2, off * (p.dir.x > 0 ? -1.6 : 1.6), off * 0.8);
+    });
+    markG.rotation.y = ptrS.x * 0.25 + (reduce ? 0 : Math.sin(t * 0.35) * 0.12);
+    markG.rotation.x = ptrS.y * 0.08;
+    markG.position.y = 2.5 + (reduce ? 0 : Math.sin(t * 0.6) * 0.06);
+    mFace.emissiveIntensity = light() ? 0.15 : 0.35;
     renderer.toneMappingExposure = light() ? 1.15 : 1.05;
     sh0.material.opacity = light() ? 0.45 : 0.85;
     renderer.render(scene, camera);

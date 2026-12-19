@@ -68,7 +68,7 @@ function q(m){return m.q[L];}
 var app=root.querySelector('.zd-app');
 function shell(body){
  var tabs=[['explore',T.explore],['portfolio',T.portfolio],['watchlist',T.watchlist]];
- return '<div class="zd-top"><button class="zd-logo" data-go="explore" aria-label="ZMARKET"><img src="/logo-mark.webp" alt="" width="30" height="30"><b>ZMARKET</b></button>'+
+ return '<div class="zd-top"><button class="zd-logo" data-go="explore" aria-label="'+esc(B.name||'ZMARKET')+'">'+(B.logo||B.name?(B.logo?'<img class="zd-ulogo" src="'+B.logo+'" alt="">':'<span class="zd-mono">'+esc(mono(B.name))+'</span>')+(B.name?'<b>'+esc(B.name.toUpperCase())+'</b>':''):'<img src="/logo-mark.webp" alt="" width="30" height="30"><b>ZMARKET</b>')+'</button>'+
   '<nav class="zd-tabs">'+tabs.map(function(t){return '<button data-go="'+t[0]+'" class="'+(S.view===t[0]||(S.view==='market'&&t[0]==='explore')?'on':'')+'">'+t[1]+'</button>';}).join('')+'</nav>'+
   '<label class="zd-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="'+T.search+'" value="'+esc(S.q)+'" aria-label="'+T.search+'"></label>'+
   '<div class="zd-acct"><span class="zd-bal"><small>'+T.bal+'</small>'+cr(S.bal)+'</span><button class="zd-up" data-go="portfolio">'+T.signup+'</button></div></div>'+
@@ -174,5 +174,63 @@ function tick(){
 }
 function flash(el,up){el.classList.remove('up','dn');void el.offsetWidth;el.classList.add(up?'up':'dn');}
 var vis=true;if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(root);}
+// ---- "Make it yours": visitors preview the platform under their own name, colour and theme (nothing is stored on a server) ----
+var BT={en:{t:'Make it yours',s:'Type your brand and pick a colour. The demo below switches to your branding instantly.',n:'Brand name',lg:'Logo',up:'Upload logo',ch:'Change',ph:'Your brand',c:'Brand colour',m:'Theme',d:'Dark',l:'Light',r:'Reset',cta:'Like it? Book a demo',url:'yourbrand'},
+ de:{t:'Ihre Marke, sofort',s:'Markennamen eingeben und Farbe wählen. Die Demo unten erscheint sofort in Ihrem Branding.',n:'Markenname',lg:'Logo',up:'Logo hochladen',ch:'Ändern',ph:'Ihre Marke',c:'Markenfarbe',m:'Design',d:'Dunkel',l:'Hell',r:'Zurücksetzen',cta:'Gefällt es Ihnen? Demo buchen',url:'ihremarke'},
+ es:{t:'Hágalo suyo',s:'Escriba su marca y elija un color. La demo de abajo cambia al instante a su imagen.',n:'Nombre de marca',lg:'Logotipo',up:'Subir logotipo',ch:'Cambiar',ph:'Su marca',c:'Color de marca',m:'Tema',d:'Oscuro',l:'Claro',r:'Restablecer',cta:'¿Le gusta? Reserve una demo',url:'sumarca'}}[L];
+var SW=['#47efb9','#3b82f6','#8b5cf6','#f59e0b','#ef4444','#ec4899','#14b8a6','#e5e7eb'];
+var B={name:'',color:'',light:false,logo:''};
+try{var bs=JSON.parse(sessionStorage.getItem('zd-brand')||'null');if(bs)B=bs;}catch(e){}
+function mono(n){var w=n.trim().split(/\s+/);return (w.length>1?w[0][0]+w[1][0]:n.trim().slice(0,2)).toUpperCase();}
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(x){return x+x;}).join('');var n=parseInt(h,16);return [n>>16&255,n>>8&255,n&255];}
+function lum(rgb){var a=rgb.map(function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2];}
+function mix(rgb,t,to){return 'rgb('+rgb.map(function(v,i){return Math.round(v+(to[i]-v)*t);}).join(',')+')';}
+function applyBrand(){
+ var frame=root.closest('.zd-frame'),url=frame&&frame.querySelector('.zd-bar span');
+ root.classList.toggle('zd-light',!!B.light);root.classList.toggle('zd-branded',!!(B.name||B.color||B.logo));
+ if(B.color){
+  var rgb=hex2rgb(B.color),L0=lum(rgb),bgL=B.light?lum([255,255,255]):lum([19,33,32]);
+  // readable text version of the colour on the current background
+  var txt=B.color;if(B.light&&L0>0.45)txt=mix(rgb,0.45,[0,0,0]);if(!B.light&&L0<0.12)txt=mix(rgb,0.5,[255,255,255]);
+  root.style.setProperty('--zb',B.color);root.style.setProperty('--zbt',txt);root.style.setProperty('--zbon',L0>0.4?'#0b1220':'#ffffff');
+  root.style.setProperty('--zbs','rgba('+rgb.join(',')+',.14)');
+ }else{['--zb','--zbt','--zbon','--zbs'].forEach(function(k){root.style.removeProperty(k);});}
+ if(url)url.textContent=B.name?(B.name.toLowerCase().replace(/[^a-z0-9]+/g,'')||BT.url)+'.com':'zmarket.info';
+ if(frame)frame.classList.toggle('zd-frame-light',!!B.light);
+ try{sessionStorage.setItem('zd-brand',JSON.stringify(B));}catch(e){}
+}
+var bp=document.createElement('div');bp.className='zd-brandbar reveal in';
+bp.innerHTML='<div class="zbb-h"><b><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg>'+BT.t+'</b><span>'+BT.s+'</span></div>'+
+ '<div class="zbb-f"><div class="zbb-logo"><small>'+BT.lg+'</small><label class="zbb-up"><span class="zbb-prev"></span><em>'+BT.up+'</em><input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif"></label></div><label class="zbb-name"><small>'+BT.n+'</small><input type="text" maxlength="18" placeholder="'+BT.ph+'" autocomplete="off" spellcheck="false"></label>'+
+ '<div class="zbb-col"><small>'+BT.c+'</small><div class="zbb-sw">'+SW.map(function(c){return '<button type="button" data-c="'+c+'" style="--c:'+c+'" aria-label="'+c+'"></button>';}).join('')+'<label class="zbb-pick" title="'+BT.c+'"><input type="color" value="#47efb9" aria-label="'+BT.c+'"></label></div></div>'+
+ '<div class="zbb-mode"><small>'+BT.m+'</small><div class="zbb-seg"><button type="button" data-m="0">'+BT.d+'</button><button type="button" data-m="1">'+BT.l+'</button></div></div>'+
+ '<button type="button" class="zbb-reset">'+BT.r+'</button></div>';
+var fr=root.closest('.zd-frame');if(fr)fr.parentNode.insertBefore(bp,fr);
+var bin=bp.querySelector('.zbb-name input');bin.value=B.name||'';
+function syncBar(){bp.querySelectorAll('[data-c]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-c')===B.color);});bp.querySelectorAll('[data-m]').forEach(function(b){b.classList.toggle('on',(b.getAttribute('data-m')==='1')===!!B.light);});}
+var bt=0;function branded(){if(!bt){bt=1;track('demo_branded');}}
+bin.addEventListener('input',function(){B.name=bin.value.replace(/[<>]/g,'').slice(0,18);if(B.name&&!B.color){B.color=SW[1];}applyBrand();syncBar();render(true);branded();});
+bp.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-c')){B.color=b.getAttribute('data-c');}
+ else if(b.hasAttribute('data-m')){B.light=b.getAttribute('data-m')==='1';}
+ else if(b.classList.contains('zbb-reset')){B={name:'',color:'',light:false,logo:''};bin.value='';}
+ applyBrand();syncBar();syncLogo();render(true);branded();});
+bp.querySelector('input[type=color]').addEventListener('input',function(e){B.color=e.target.value;applyBrand();syncBar();render(true);branded();});
+
+var fin=bp.querySelector('.zbb-up input'),prev=bp.querySelector('.zbb-prev'),upl=bp.querySelector('.zbb-up em');
+function syncLogo(){prev.innerHTML=B.logo?'<img src="'+B.logo+'" alt="">':'<svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>';upl.textContent=B.logo?BT.ch:BT.up;}
+// the logo never leaves the browser: it is scaled down on a canvas and kept in this tab only
+fin.addEventListener('change',function(){var f=fin.files&&fin.files[0];if(!f||!/^image\//.test(f.type)||f.size>8e6)return;
+ var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){
+  var S2=128,k=Math.min(S2/im.width,S2/im.height,1)||1,w=Math.max(1,Math.round((im.width||S2)*k)),h=Math.max(1,Math.round((im.height||S2)*k));
+  var cv=document.createElement('canvas');cv.width=w;cv.height=h;var x=cv.getContext('2d');x.drawImage(im,0,0,w,h);
+  try{B.logo=cv.toDataURL('image/png');
+   // suggest the logo's main colour as brand colour if none was picked yet
+   if(!B.color){var d=x.getImageData(0,0,w,h).data,r=0,g=0,b=0,n=0;for(var i=0;i<d.length;i+=16){var a=d[i+3],mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);if(a>200&&mx-mn>40){r+=d[i];g+=d[i+1];b+=d[i+2];n++;}}
+    if(n>8)B.color='#'+[r,g,b].map(function(v){return ('0'+Math.round(v/n).toString(16)).slice(-2);}).join('');}
+  }catch(e){B.logo=rd.result;}
+  applyBrand();syncBar();syncLogo();render(true);branded();};im.src=rd.result;};rd.readAsDataURL(f);fin.value='';});
+syncLogo();
+applyBrand();syncBar();
 render();setInterval(tick,1300);
 })();
