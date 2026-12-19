@@ -240,7 +240,8 @@ function init(){
   var map=document.querySelector('.map-card');if(map&&map.querySelector('.worldmap')){near(map,function(){globe(map);});}
   /* skip the three.js scenes on phones with few cores or little memory, on data saver and on slow connections: the static layout stays */
   var nc=navigator.connection||{},coarse=matchMedia('(pointer:coarse)').matches;
-  var lite=nc.saveData||/(^|-)2g$/.test(nc.effectiveType||'')||(coarse&&((navigator.hardwareConcurrency||8)<6||(navigator.deviceMemory||8)<4));
+  var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);/* iOS Safari always reports few cores, so it is not used to judge iPhones */
+  var lite=nc.saveData||/(^|-)2g$/.test(nc.effectiveType||'')||(coarse&&!ios&&((navigator.hardwareConcurrency||8)<6||(navigator.deviceMemory||8)<4));
   if(lite)document.documentElement.classList.add('lite3d');
   var hv=document.querySelector('.hero .hv');
   if(hv&&!lite){
