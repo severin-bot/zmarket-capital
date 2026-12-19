@@ -102,3 +102,10 @@
   el.innerHTML='<em>'+d+'</em>'+W[0]+' <em>'+p(h)+'</em>'+W[1]+' <em>'+p(m)+'</em>'+W[2]+' <em>'+p(s)+'</em>'+W[3];
   setTimeout(tick,1000-now%1000);}
  tick();})();
+/* After ICE Barcelona 2027 (ends 20 Jan 2027, 18:00 Barcelona): hide every ICE link and send the ICE page to contact */
+(function(){var end=Date.UTC(2027,0,20,17,0,0);if(Date.now()<=end)return;
+ var p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'');
+ var m=p.match(/^(\/(?:de|es))?\/ice-barcelona$/);
+ if(m){location.replace((m[1]||'')+'/contact#demo-form');return;}
+ function run(){document.querySelectorAll('body a[href*="ice-barcelona"]').forEach(function(a){var li=a.closest('li');(li||a).remove();});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
