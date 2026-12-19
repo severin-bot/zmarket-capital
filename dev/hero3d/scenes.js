@@ -180,35 +180,56 @@ function pathScene(el) {
   });
 }
 
-// ---------- Contact: the ZMARKET mark as a glass prism ----------
+// ---------- Contact / ICE: the real ZMARKET mark (same vector paths as the zmarket.info logo), extruded ----------
+var MARK_D = ['M20 2L29 17H24L20 10L16 17H11Z', 'M8 22L10.5 26L4 37H9L12 41H-3Z', 'M32 22L43 41H28L31 37H36L29.5 26Z',
+  'M14.5 19.5H28.5L19 32H29.5L26.5 36H10.5L20 23.5H12Z', 'M14.5 38.5H25.5L20 44Z'];
+function markShape(d) {
+  // the paths only use M, L, H and Z; y is flipped so the mark stands upright, centred on (20, 23)
+  var sh = new Shape(), x = 0, y = 0, re = /([MLHZ])([^MLHZ]*)/g, m, first = true;
+  while ((m = re.exec(d))) {
+    var n = m[2].trim() ? m[2].trim().split(/[\s,]+/).map(Number) : [];
+    if (m[1] === 'M') { x = n[0]; y = n[1]; sh.moveTo((x - 20) * 0.1, (23 - y) * 0.1); first = false; }
+    else if (m[1] === 'L') { x = n[0]; y = n[1]; sh.lineTo((x - 20) * 0.1, (23 - y) * 0.1); }
+    else if (m[1] === 'H') { x = n[0]; sh.lineTo((x - 20) * 0.1, (23 - y) * 0.1); }
+    else sh.closePath();
+  }
+  return sh;
+}
 function logoScene(el) {
-  var s = stage(el, new Vector3(0, 0.3, 8), new Vector3(0, 0, 0));
+  var s = stage(el, new Vector3(0, 0, 10), new Vector3(0, 0, 0));
   var root = new Group(); s.scene.add(root);
-  function tri(r) { var sh = new Shape(); for (var i = 0; i < 3; i++) { var a = Math.PI / 2 + i * Math.PI * 2 / 3; i ? sh.lineTo(Math.cos(a) * r, Math.sin(a) * r) : sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); } sh.closePath(); return sh; }
-  function triPath(r) { var p = new Path(); for (var i = 0; i < 3; i++) { var a = Math.PI / 2 - i * Math.PI * 2 / 3; i ? p.lineTo(Math.cos(a) * r, Math.sin(a) * r) : p.moveTo(Math.cos(a) * r, Math.sin(a) * r); } p.closePath(); return p; }
-  var mat = new MeshPhysicalMaterial({ color: 0x1fb889, metalness: 0.75, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, emissive: 0x0b3d2c, emissiveIntensity: 0.4 });
-  var dark = new MeshPhysicalMaterial({ color: 0x0c1520, metalness: 0.6, roughness: 0.3, clearcoat: 1 });
-  [[2.4, 2.05], [1.7, 1.42]].forEach(function (rr, i) {
-    var sh = tri(rr[0]); sh.holes.push(triPath(rr[1]));
-    var m = new Mesh(new ExtrudeGeometry(sh, { depth: 0.32 - i * 0.08, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 4, curveSegments: 1 }), i ? dark : mat);
-    m.position.z = -0.16 + i * 0.05; root.add(m);
+  var face = new MeshPhysicalMaterial({ color: 0x007968, metalness: 0.3, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05, emissive: 0x007968, emissiveIntensity: 0.15 });
+  var side = new MeshPhysicalMaterial({ color: 0x04463a, metalness: 0.15, roughness: 0.35, clearcoat: 0.5, emissive: 0x032e26, emissiveIntensity: 0.5 });
+  var parts = MARK_D.map(function (d) {
+    var g = new ExtrudeGeometry(markShape(d), { depth: 0.38, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.035, bevelSegments: 5, curveSegments: 1 });
+    g.translate(0, 0, -0.19); g.computeBoundingBox();
+    var c = new Vector3(); g.boundingBox.getCenter(c);
+    var mesh = new Mesh(g, [face, side]); root.add(mesh);
+    var dir = new Vector3(c.x, c.y, 0); if (dir.lengthSq() < 0.01) dir.set(0, 0, 0); else dir.normalize();
+    return { m: mesh, dir: dir };
   });
-  // the Z
-  var z = new Shape(), w = 0.95, h = 0.78, th = 0.2;
-  z.moveTo(-w / 2, h / 2); z.lineTo(w / 2, h / 2); z.lineTo(w / 2, h / 2 - th); z.lineTo(-w / 2 + th * 1.6, -h / 2 + th); z.lineTo(w / 2, -h / 2 + th); z.lineTo(w / 2, -h / 2);
-  z.lineTo(-w / 2, -h / 2); z.lineTo(-w / 2, -h / 2 + th); z.lineTo(w / 2 - th * 1.6, h / 2 - th); z.lineTo(-w / 2, h / 2 - th); z.closePath();
-  var zm = new Mesh(new ExtrudeGeometry(z, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.03, bevelSegments: 3 }), mat);
-  zm.position.set(0, -0.25, -0.1); root.add(zm);
+  // soft brand glow behind the mark
+  var gc = document.createElement('canvas'); gc.width = gc.height = 256; var gx = gc.getContext('2d');
+  var rg = gx.createRadialGradient(128, 128, 0, 128, 128, 128); rg.addColorStop(0, 'rgba(0,160,130,.45)'); rg.addColorStop(0.45, 'rgba(0,121,104,.14)'); rg.addColorStop(1, 'rgba(0,121,104,0)');
+  gx.fillStyle = rg; gx.fillRect(0, 0, 256, 256); var gt = new CanvasTexture(gc); gt.colorSpace = SRGBColorSpace;
+  var glow = new Mesh(new PlaneGeometry(6.2, 6.2), new MeshBasicMaterial({ map: gt, transparent: true, depthWrite: false }));
+  glow.position.z = -1.6; s.scene.add(glow);
   // orbiting sparks
-  var N = 90, pos = new Float32Array(N * 3), seeds = [];
-  for (var k = 0; k < N; k++) seeds.push([2.8 + Math.random() * 1.2, Math.random() * Math.PI * 2, MathUtils.randFloatSpread(2.4), 0.2 + Math.random() * 0.5]);
+  var N = 70, pos = new Float32Array(N * 3), seeds = [];
+  for (var k = 0; k < N; k++) seeds.push([2.9 + Math.random() * 1.1, Math.random() * Math.PI * 2, MathUtils.randFloatSpread(2.6), 0.2 + Math.random() * 0.5]);
   var pg = new BufferGeometry(); pg.setAttribute('position', new Float32BufferAttribute(pos, 3));
-  s.scene.add(new Points(pg, new PointsMaterial({ size: 0.08, map: glowDot(), transparent: true, depthWrite: false, blending: AdditiveBlending, color: ACC2 })));
+  var pm = new PointsMaterial({ size: 0.07, map: glowDot(), transparent: true, depthWrite: false, blending: AdditiveBlending, color: ACC2 });
+  s.scene.add(new Points(pg, pm));
   s.run(function (t, st) {
-    root.rotation.y = st.ptr.x * 0.6 + Math.sin(t * 0.5) * 0.25;
-    root.rotation.x = st.ptr.y * 0.3 + Math.sin(t * 0.4) * 0.05;
-    root.position.y = Math.sin(t * 0.9) * 0.1;
-    for (var k = 0; k < N; k++) { var sd = seeds[k], a = sd[1] + t * sd[3] * 0.4; pos[k * 3] = Math.cos(a) * sd[0]; pos[k * 3 + 1] = sd[2] + Math.sin(t + k) * 0.05; pos[k * 3 + 2] = Math.sin(a) * sd[0] * 0.6 - 0.8; }
+    var L = light();
+    face.emissiveIntensity = L ? 0.1 : 0.35; side.emissiveIntensity = L ? 0.35 : 0.6; pm.opacity = L ? 0.55 : 0.9; glow.material.opacity = L ? 0.6 : 1;
+    // the five pieces glide together as the block scrolls into view
+    var a = reduce ? 1 : MathUtils.smoothstep(st.prog, 0.08, 0.42), off = 1 - a;
+    parts.forEach(function (p, i) { p.m.position.set(p.dir.x * off * 1.6, p.dir.y * off * 1.6, off * (i % 2 ? 1.2 : -1.2)); p.m.rotation.z = off * (i % 2 ? 0.25 : -0.25); });
+    root.rotation.y = st.ptr.x * 0.35 + Math.sin(t * 0.45) * 0.18;
+    root.rotation.x = -st.ptr.y * 0.2 + Math.sin(t * 0.35) * 0.05;
+    root.position.y = Math.sin(t * 0.9) * 0.08;
+    for (var k = 0; k < N; k++) { var sd = seeds[k], an = sd[1] + t * sd[3] * 0.4; pos[k * 3] = Math.cos(an) * sd[0]; pos[k * 3 + 1] = sd[2] + Math.sin(t + k) * 0.05; pos[k * 3 + 2] = Math.sin(an) * sd[0] * 0.6 - 0.8; }
     pg.attributes.position.needsUpdate = true;
   });
 }

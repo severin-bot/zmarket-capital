@@ -1013,3 +1013,11 @@ html.lite3d .sub-grid>.s3d{display:none}
 /* six nav items: keep one line on mid-size screens */
 .nav nav.links a{white-space:nowrap}
 @media(min-width:1121px) and (max-width:1240px){.nav nav.links a{padding:8px 9px;font-size:13.5px}.right .cta{white-space:nowrap}}
+/* mobile header: solid bar flush with the top edge, so page content never shows above or through it */
+@media(max-width:1120px){
+  header.site{padding-top:0}
+  header.site .nav{height:64px;max-width:none;border-radius:0;border-width:0 0 1px;border-style:solid;padding:0 14px 0 18px}
+  header.site.scrolled .nav,header.site.menu-open .nav{background:rgba(10,14,22,.97);box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+  html[data-theme=light] header.site.scrolled .nav,html[data-theme=light] header.site.menu-open .nav{background:rgba(255,255,255,.97);box-shadow:0 10px 30px -20px rgba(14,23,38,.28)}
+  .mpanel{padding-top:78px}
+}
