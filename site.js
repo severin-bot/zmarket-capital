@@ -29,7 +29,7 @@
   var links=document.querySelectorAll('[data-sec]');
   function mark(k){ links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-sec')===k); }); }
   var seg=(location.pathname.replace(/\/$/,'').split('/').pop()||'').replace(/\.html$/,'');
-  if(['platform','company','solutions','how-it-works','contact','demo'].indexOf(seg)>-1){ mark(seg); }
+  if(['platform','company','solutions','how-it-works','contact','demo','pricing','technology'].indexOf(seg)>-1){ mark(seg); }
 
   var els=document.querySelectorAll('.reveal');
   if('IntersectionObserver' in window){
