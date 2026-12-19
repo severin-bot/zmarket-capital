@@ -60,7 +60,9 @@ function stage(el, camPos, look) {
   function prog() { var r = el.getBoundingClientRect(), vh = innerHeight; return MathUtils.clamp((vh - r.top) / (vh + r.height), 0, 1); }
   var st = { renderer: renderer, scene: scene, camera: camera, ptr: ptrS, el: el, prog: 0 };
   var t0 = performance.now(), running = false, visible = true, raf = 0, upd = null;
+  var COARSE30 = window.matchMedia && matchMedia('(pointer:coarse)').matches, lastF = 0; // phones: ~30 fps saves battery and keeps scrolling smooth
   function frame(now) {
+    if (COARSE30 && now - lastF < 30) { if (running) raf = requestAnimationFrame(frame); return; } lastF = now;
     raf = 0; var t = (now - t0) / 1000; ptrS.lerp(ptr, 0.06); st.prog += (prog() - st.prog) * 0.08;
     if (upd) upd(reduce ? 2.5 : t, st);
     renderer.toneMappingExposure = light() ? 1.15 : 1.05;

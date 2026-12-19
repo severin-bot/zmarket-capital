@@ -238,15 +238,19 @@ function init(){
   var hero=document.querySelector('.hero');if(hero){near(hero,function(){wave(hero);});}
   var art=document.querySelector('.about-art');if(art){near(art,function(){globe(art);});}
   var map=document.querySelector('.map-card');if(map&&map.querySelector('.worldmap')){near(map,function(){globe(map);});}
+  /* skip the three.js scenes on phones with few cores or little memory, on data saver and on slow connections: the static layout stays */
+  var nc=navigator.connection||{},coarse=matchMedia('(pointer:coarse)').matches;
+  var lite=nc.saveData||/(^|-)2g$/.test(nc.effectiveType||'')||(coarse&&((navigator.hardwareConcurrency||8)<6||(navigator.deviceMemory||8)<4));
+  if(lite)document.documentElement.classList.add('lite3d');
   var hv=document.querySelector('.hero .hv');
-  if(hv&&!(navigator.connection&&navigator.connection.saveData)){
+  if(hv&&!lite){
     var h3=false;function load3d(){if(h3)return;h3=true;var sc=document.createElement('script');sc.src='/hero3d.js';sc.async=true;document.body.appendChild(sc);}
     /* touch devices: load the 3D scene on the first touch or scroll so the first paint stays fast; mouse devices: once the page is idle */
     if(matchMedia('(pointer:coarse)').matches){['touchstart','scroll','pointerdown'].forEach(function(ev){addEventListener(ev,load3d,{once:true,passive:true});});}
     else{near(hv,load3d);}
   }
   var s3=document.querySelectorAll('.s3d[data-scene]');
-  if(s3.length&&!(navigator.connection&&navigator.connection.saveData)){
+  if(s3.length&&!lite){
     var l3=false;function loadS(){if(l3)return;l3=true;var sc=document.createElement('script');sc.src='/scenes3d.js';sc.async=true;document.body.appendChild(sc);}
     if(matchMedia('(pointer:coarse)').matches){['touchstart','scroll','pointerdown'].forEach(function(ev){addEventListener(ev,loadS,{once:true,passive:true});});}
     else{[].forEach.call(s3,function(el){near(el,loadS);});}

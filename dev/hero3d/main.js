@@ -165,7 +165,9 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
   // ----- loop -----
   var t0 = performance.now(), running = false, visible = true, raf = 0;
   var light = function () { return document.documentElement.getAttribute('data-theme') === 'light'; };
+  var COARSE30 = window.matchMedia && matchMedia('(pointer:coarse)').matches, lastF = 0; // phones: ~30 fps saves battery and keeps scrolling smooth
   function frame(now) {
+    if (COARSE30 && now - lastF < 30) { if (running) raf = requestAnimationFrame(frame); return; } lastF = now;
     raf = 0;
     var t = (now - t0) / 1000;
     var intro = reduce ? 1 : MathUtils.clamp((t - 0.25) / 1.7, 0, 1);
