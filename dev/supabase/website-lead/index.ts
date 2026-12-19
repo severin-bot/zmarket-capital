@@ -1,7 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.57.0';
 // Lead intake for zmarketcapital.com: demo requests, ICE Barcelona meeting requests and whitepaper downloads.
 // Stores every lead, emails info@zmarket.ai, and sends the requester an automatic confirmation in their language.
-// Email needs ZMARKET_EMAIL_FROM plus either RESEND_API_KEY or SMTP_HOST/SMTP_PORT/SMTP_USER/SMTP_PASS.
+// Email needs RESEND_API_KEY (or SMTP_HOST/PORT/USER/PASS). Sender defaults to ZMarket Capital <info@zmarket.ai>; override with ZMARKET_EMAIL_FROM.
 const allowed=(o:string)=>/^https:\/\/(www\.)?zmarketcapital\.com$/.test(o)||/^https:\/\/zmarketcapital-[a-z0-9-]+-zmarket4\.vercel\.app$/.test(o)||/^http:\/\/localhost(:\d+)?$/.test(o);
 const NOTIFY='info@zmarket.ai';
 const SITE='https://www.zmarketcapital.com';
@@ -29,7 +29,7 @@ const AUTO:Record<Kind,Record<Lang,{s:string,b:(topic:string,l:Lang)=>string}>>=
 const LABEL:Record<Kind,string>={demo:'demo request',ice:'ICE Barcelona meeting request',whitepaper:'whitepaper download'};
 
 async function send(to:string,subject:string,text:string,replyTo?:string):Promise<string>{
- const apiKey=Deno.env.get('RESEND_API_KEY');const sender=Deno.env.get('ZMARKET_EMAIL_FROM')||Deno.env.get('SMTP_ADMIN_EMAIL')||'';
+ const apiKey=Deno.env.get('RESEND_API_KEY');const sender=Deno.env.get('ZMARKET_EMAIL_FROM')||Deno.env.get('SMTP_ADMIN_EMAIL')||'ZMarket Capital <info@zmarket.ai>';
  const smtpHost=Deno.env.get('SMTP_HOST'),smtpUser=Deno.env.get('SMTP_USER'),smtpPass=Deno.env.get('SMTP_PASS'),smtpPort=Number(Deno.env.get('SMTP_PORT'));
  subject=subject.replace(/[\r\n]/g,' ').slice(0,150);
  try{
