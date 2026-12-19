@@ -1,11 +1,14 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.57.0';
 // Website chat assistant for zmarketcapital.com.
 // Answers visitor questions only from the live website's own English pages (read from the sitemap, cached for an hour)
-// and steers people to book a demo. The OpenAI key stays here as the OPENAI_API_KEY secret; the browser never sees it.
+// and steers people to book a demo. Model keys stay here as secrets (AI_GATEWAY_API_KEY for Vercel AI Gateway is tried
+// first if set, then OPENAI_API_KEY); the browser never sees them.
 // One row per message in public.website_chat_usage (no message content) for rate limits and cost tracking.
 const allowed=(o:string)=>/^https:\/\/(www\.)?zmarketcapital\.com$/.test(o)||/^https:\/\/zmarketcapital-[a-z0-9-]+-zmarket4\.vercel\.app$/.test(o)||/^http:\/\/localhost(:\d+)?$/.test(o);
 const SITE='https://www.zmarketcapital.com';
-const MODEL=Deno.env.get('WEBSITE_CHAT_MODEL')||'gpt-4.1-mini';
+const GW=Deno.env.get('AI_GATEWAY_API_KEY'), OAI=Deno.env.get('OPENAI_API_KEY');
+const PROVIDERS=[GW&&{id:'gw',url:'https://ai-gateway.vercel.sh/v1/chat/completions',key:GW,model:Deno.env.get('WEBSITE_CHAT_GW_MODEL')||'openai/gpt-4.1-mini'},
+  OAI&&{id:'oai',url:'https://api.openai.com/v1/chat/completions',key:OAI,model:Deno.env.get('WEBSITE_CHAT_MODEL')||'gpt-4.1-mini'}].filter(Boolean) as {id:string,url:string,key:string,model:string}[];
 const PER_IP_HOUR=30, PER_IP_DAY=80, GLOBAL_DAY=Number(Deno.env.get('WEBSITE_CHAT_DAILY_CAP')||1500);
 // Pages that hold no product facts (legal texts) are left out; the assistant points to them by link instead.
 const SKIP=/\/(terms|privacy|cookies|disclaimer|legal-notice)$/;
@@ -70,7 +73,7 @@ Deno.serve(async(req:Request)=>{
   const hist=Array.isArray(b.messages)?b.messages.slice(-12):[];
   const messages=hist.map((m:any)=>({role:m?.role==='assistant'?'assistant':'user',content:clip(m?.content,m?.role==='assistant'?1500:800)})).filter((m:any)=>m.content);
   if(!messages.length||messages[messages.length-1].role!=='user')return reply({error:'invalid'},400);
-  const key=Deno.env.get('OPENAI_API_KEY'); if(!key)return reply({error:'not_configured'},503);
+  if(!PROVIDERS.length)return reply({error:'not_configured'},503);
 
   const db=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false,autoRefreshToken:false}});
   const ip=(req.headers.get('x-forwarded-for')||'').split(',')[0].trim();
@@ -85,16 +88,21 @@ Deno.serve(async(req:Request)=>{
 
   const content=await loadKb();
   if(!content)return reply({error:'kb_unavailable'},503);
-  let status='ok', inT=0, outT=0, text='';
-  try{
-    const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',signal:AbortSignal.timeout(25000),headers:{authorization:'Bearer '+key,'content-type':'application/json'},
-      body:JSON.stringify({model:MODEL,temperature:0.2,max_completion_tokens:450,messages:[{role:'system',content:system(lang,page)+content+`\n\n(The visitor is currently on the page ${page||'/'}.)`},...messages]})});
-    const j=await r.json();
-    if(!r.ok){status='llm_'+r.status}else{text=String(j.choices?.[0]?.message?.content||'').trim().slice(0,2500);inT=j.usage?.prompt_tokens||0;outT=j.usage?.completion_tokens||0;if(!text)status='empty'}
-  }catch{status='timeout'}
+  let status='', inT=0, outT=0, text='';
+  const sys=system(lang,page)+content+`\n\n(The visitor is currently on the page ${page||'/'}.)`;
+  for(const p of PROVIDERS){
+    try{
+      const r=await fetch(p.url,{method:'POST',signal:AbortSignal.timeout(15000),headers:{authorization:'Bearer '+p.key,'content-type':'application/json'},
+        body:JSON.stringify({model:p.model,temperature:0.2,max_completion_tokens:450,messages:[{role:'system',content:sys},...messages]})});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok){text=String(j.choices?.[0]?.message?.content||'').trim().slice(0,2500);inT=j.usage?.prompt_tokens||0;outT=j.usage?.completion_tokens||0;if(text){status='ok_'+p.id;break}status+=p.id+':empty ';continue}
+      status+=`${p.id}:${r.status}_${String(j?.error?.code||j?.error?.type||'')} `;
+    }catch{status+=p.id+':timeout '}
+  }
+  status=status.trim().slice(0,120);
   await db.from('website_chat_usage').insert({ip_hash,lang,page:page||null,status,in_tokens:inT,out_tokens:outT});
   // Usage records are kept for 90 days (stated in the privacy policy).
   if(Math.random()<0.02)await db.from('website_chat_usage').delete().lt('created_at',since(90*864e5));
-  if(status!=='ok')return reply({error:'unavailable'},502);
+  if(!status.startsWith('ok'))return reply({error:'unavailable'},502);
   return reply({reply:text});
 });
