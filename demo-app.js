@@ -175,13 +175,16 @@ function tick(){
 function flash(el,up){el.classList.remove('up','dn');void el.offsetWidth;el.classList.add(up?'up':'dn');}
 var vis=true;if('IntersectionObserver' in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(root);}
 // ---- "Make it yours": visitors preview the platform under their own name, colour and theme (nothing is stored on a server) ----
-var BT={en:{t:'Make it yours',s:'Upload your logo, type your brand and pick your colours. The demo below switches to your branding instantly.',n:'Brand name',lg:'Logo',up:'Upload logo',ch:'Change',ph:'Your brand',c:'Brand colour',m:'Background',d:'Dark',l:'Light',r:'Reset',cta:'Book a demo with this design',url:'yourbrand'},
- de:{t:'Ihre Marke, sofort',s:'Logo hochladen, Markennamen eingeben und Farben wählen. Die Demo unten erscheint sofort in Ihrem Branding.',n:'Markenname',lg:'Logo',up:'Logo hochladen',ch:'Ändern',ph:'Ihre Marke',c:'Markenfarbe',m:'Hintergrund',d:'Dunkel',l:'Hell',r:'Zurücksetzen',cta:'Demo mit diesem Design buchen',url:'ihremarke'},
- es:{t:'Hágalo suyo',s:'Suba su logotipo, escriba su marca y elija sus colores. La demo de abajo cambia al instante a su imagen.',n:'Nombre de marca',lg:'Logotipo',up:'Subir logotipo',ch:'Cambiar',ph:'Su marca',c:'Color de marca',m:'Fondo',d:'Oscuro',l:'Claro',r:'Restablecer',cta:'Reservar demo con este diseño',url:'sumarca'}}[L];
+var BT={en:{t:'Make it yours',s:'Upload your logo, type your brand and pick your colours. The demo below switches to your branding instantly.',n:'Brand name',lg:'Logo',up:'Upload logo',ch:'Change',ph:'Your brand',c:'Brand colour',m:'Background',d:'Dark',l:'Light',r:'Reset',cta:'Book a demo with this design',cp:'Copy share link',cpd:'Link copied',sh:'Shared preview',url:'yourbrand'},
+ de:{t:'Ihre Marke, sofort',s:'Logo hochladen, Markennamen eingeben und Farben wählen. Die Demo unten erscheint sofort in Ihrem Branding.',n:'Markenname',lg:'Logo',up:'Logo hochladen',ch:'Ändern',ph:'Ihre Marke',c:'Markenfarbe',m:'Hintergrund',d:'Dunkel',l:'Hell',r:'Zurücksetzen',cta:'Demo mit diesem Design buchen',cp:'Link zum Teilen kopieren',cpd:'Link kopiert',sh:'Geteilte Vorschau',url:'ihremarke'},
+ es:{t:'Hágalo suyo',s:'Suba su logotipo, escriba su marca y elija sus colores. La demo de abajo cambia al instante a su imagen.',n:'Nombre de marca',lg:'Logotipo',up:'Subir logotipo',ch:'Cambiar',ph:'Su marca',c:'Color de marca',m:'Fondo',d:'Oscuro',l:'Claro',r:'Restablecer',cta:'Reservar demo con este diseño',cp:'Copiar enlace para compartir',cpd:'Enlace copiado',sh:'Vista compartida',url:'sumarca'}}[L];
 var BG=['#132120','#0b0f19','#000000','#1e1b4b','#3b0a1e','#ffffff','#f4f7fb','#fbf6ec'];
 var SW=['#47efb9','#3b82f6','#8b5cf6','#f59e0b','#ef4444','#ec4899','#14b8a6','#e5e7eb'];
 var B={name:'',color:'',light:false,logo:'',bg:''};
 try{var bs=JSON.parse(sessionStorage.getItem('zd-brand')||'null');if(bs)B=bs;}catch(e){}
+// a shared link (?brand=&c=&bg=) opens the demo in that branding; the logo is never part of a link
+var shared=false;try{var sq=new URLSearchParams(location.search),hx=function(v){return /^#[0-9a-fA-F]{6}$/.test(v||'')?v:'';};
+ if(sq.get('brand')||sq.get('c')||sq.get('bg')){B={name:(sq.get('brand')||'').replace(/[<>]/g,'').slice(0,18),color:hx(sq.get('c')),bg:hx(sq.get('bg')),light:false,logo:''};shared=true;}}catch(e){}
 function mono(n){var w=n.trim().split(/\s+/);return (w.length>1?w[0][0]+w[1][0]:n.trim().slice(0,2)).toUpperCase();}
 function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(x){return x+x;}).join('');var n=parseInt(h,16);return [n>>16&255,n>>8&255,n&255];}
 function lum(rgb){var a=rgb.map(function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2];}
@@ -212,12 +215,19 @@ bp.innerHTML='<div class="zbb-h"><b><svg viewBox="0 0 24 24"><path d="M12 3l1.8 
  '<div class="zbb-f"><div class="zbb-logo"><small>'+BT.lg+'</small><label class="zbb-up"><span class="zbb-prev"></span><em>'+BT.up+'</em><input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif"></label></div><label class="zbb-name"><small>'+BT.n+'</small><input type="text" maxlength="18" placeholder="'+BT.ph+'" autocomplete="off" spellcheck="false"></label>'+
  '<div class="zbb-col"><small>'+BT.c+'</small><div class="zbb-sw">'+SW.map(function(c){return '<button type="button" data-c="'+c+'" style="--c:'+c+'" aria-label="'+c+'"></button>';}).join('')+'<label class="zbb-pick" title="'+BT.c+'"><input type="color" value="#47efb9" aria-label="'+BT.c+'"></label></div></div>'+
  '<div class="zbb-col zbb-bgc"><small>'+BT.m+'</small><div class="zbb-sw">'+BG.map(function(c){return '<button type="button" data-bg="'+c+'" style="--c:'+c+'" aria-label="'+c+'"></button>';}).join('')+'<label class="zbb-pick" title="'+BT.m+'"><input type="color" class="zbb-bgpick" value="#132120" aria-label="'+BT.m+'"></label></div></div>'+
- '<button type="button" class="zbb-reset">'+BT.r+'</button><a class="zbb-cta" href="#">'+BT.cta+' &rarr;</a></div>';
+ '<button type="button" class="zbb-reset">'+BT.r+'</button><button type="button" class="zbb-share"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg><span>'+BT.cp+'</span></button><a class="zbb-cta" href="#">'+BT.cta+' &rarr;</a></div>';
 var fr=root.closest('.zd-frame');if(fr)fr.parentNode.insertBefore(bp,fr);
 bp.querySelector('.zbb-cta').addEventListener('click',function(){track('demo_branded_cta',{brand:!!B.name,logo:!!B.logo});});
+function shareUrl(){var qs=[];if(B.name)qs.push('brand='+encodeURIComponent(B.name));if(B.color)qs.push('c='+encodeURIComponent(B.color));if(B.bg)qs.push('bg='+encodeURIComponent(B.bg));return location.origin+location.pathname+(qs.length?'?'+qs.join('&'):'')+'#demo';}
+bp.querySelector('.zbb-share').addEventListener('click',function(){var u=shareUrl(),btn=this,sp=btn.querySelector('span');
+ function done(){sp.textContent=BT.cpd;btn.classList.add('ok');setTimeout(function(){sp.textContent=BT.cp;btn.classList.remove('ok');},2200);track('demo_share_link_copied');}
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:(B.name||'ZMARKET')+' · Live demo',url:u}).then(function(){track('demo_share_link_copied');}).catch(function(){});return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt(BT.cp,u);});}else{prompt(BT.cp,u);}});
+if(shared){track('demo_shared_link_opened');var tag=document.createElement('span');tag.className='zbb-shared';tag.textContent=BT.sh+(B.name?': '+B.name:'');bp.querySelector('.zbb-h').appendChild(tag);}
 var bin=bp.querySelector('.zbb-name input');bin.value=B.name||'';
 function syncBar(){var cta=bp.querySelector('.zbb-cta');if(cta){var qs=[];if(B.name)qs.push('brand='+encodeURIComponent(B.name));if(B.color)qs.push('c='+encodeURIComponent(B.color));if(B.bg)qs.push('bg='+encodeURIComponent(B.bg));if(B.logo)qs.push('logo=1');
  cta.href=(L==='en'?'':'/'+L)+'/contact'+(qs.length?'?'+qs.join('&'):'')+'#demo-form';cta.classList.toggle('on',!!(B.name||B.logo||B.color||B.bg));}
+ var shb=bp.querySelector('.zbb-share');if(shb)shb.classList.toggle('on',!!(B.name||B.color||B.bg));
 bp.querySelectorAll('[data-c]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-c')===B.color);});bp.querySelectorAll('[data-bg]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-bg')===(B.bg||BG[0]));});}
 var bt=0;function branded(){if(!bt){bt=1;track('demo_branded');}}
 bin.addEventListener('input',function(){B.name=bin.value.replace(/[<>]/g,'').slice(0,18);if(B.name&&!B.color){B.color=SW[1];}applyBrand();syncBar();render(true);branded();});
