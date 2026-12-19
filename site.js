@@ -80,3 +80,25 @@
     c.addEventListener('pointermove',function(e){ var r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); });
   });
 })();
+
+/* contact form: prefill from the demo's "Book a demo with this design" button (only the brand name and colours travel, never the logo) */
+(function(){var f=document.getElementById('demo-form');if(!f||!/[?&](brand|c|bg)=/.test(location.search))return;
+ var q=new URLSearchParams(location.search),b=(q.get('brand')||'').slice(0,60),c=q.get('c')||'',bg=q.get('bg')||'',lg=f.getAttribute('data-lang')||'en';
+ var hex=function(v){return /^#[0-9a-fA-F]{3,6}$/.test(v)?v:'';};c=hex(c);bg=hex(bg);
+ var co=f.querySelector('[name=company]');if(co&&b&&!co.value)co.value=b;
+ var parts=[c&&({en:'brand colour ',de:'Markenfarbe ',es:'color de marca '}[lg]+c),bg&&({en:'background ',de:'Hintergrund ',es:'fondo '}[lg]+bg),q.get('logo')&&({en:'with our logo',de:'mit unserem Logo',es:'con nuestro logotipo'}[lg])].filter(Boolean);
+ var msg={en:'I tried the live demo in our branding',de:'Ich habe die Live-Demo in unserem Branding ausprobiert',es:'Probé la demo en vivo con nuestra marca'}[lg]+(b?' ('+b+')':'')+(parts.length?': '+parts.join(', '):'')+'.';
+ var m=f.querySelector('[name=message]');if(m&&!m.value)m.value=msg;
+})();
+/* ICE Barcelona countdown in the home banner (fair opens 18 Jan 2027, 09:00 Barcelona time) */
+(function(){var a=document.querySelector('a.ann[href*="ice-barcelona"]');if(!a)return;
+ var start=Date.UTC(2027,0,18,8,0,0),end=Date.UTC(2027,0,20,17,0,0),lg=(document.documentElement.lang||'en').slice(0,2);
+ var W={en:['d','h','m','s','Live now'],de:['T','Std','Min','Sek','Jetzt live'],es:['d','h','min','s','En directo']}[lg]||['d','h','m','s','Live now'];
+ var el=document.createElement('span');el.className='ann-cd';el.setAttribute('aria-hidden','true');var b=a.querySelector('b');a.insertBefore(el,b);
+ function p(n){return (n<10?'0':'')+n;}
+ function tick(){var now=Date.now();if(now>end){el.remove();return;}
+  if(now>=start){el.textContent=W[4];el.classList.add('live');return;}
+  var t=Math.floor((start-now)/1000),d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),s=t%60;
+  el.innerHTML='<em>'+d+'</em>'+W[0]+' <em>'+p(h)+'</em>'+W[1]+' <em>'+p(m)+'</em>'+W[2]+' <em>'+p(s)+'</em>'+W[3];
+  setTimeout(tick,1000-now%1000);}
+ tick();})();

@@ -8,7 +8,7 @@ import {
   Points, PointsMaterial, AdditiveBlending, MathUtils, Color, DoubleSide
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { MARK_D, markShape } from './mark.js';
+import { glowMark } from './mark.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 var ACC = 0x3ee0a8, ACC2 = 0x5cf2bf, BLUE = 0x6b7cff;
@@ -185,37 +185,22 @@ function pathScene(el) {
 function logoScene(el) {
   var s = stage(el, new Vector3(0, 0, 10), new Vector3(0, 0, 0));
   var root = new Group(); s.scene.add(root);
-  var face = new MeshPhysicalMaterial({ color: 0x007968, metalness: 0.3, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05, emissive: 0x007968, emissiveIntensity: 0.15 });
-  var side = new MeshPhysicalMaterial({ color: 0x04463a, metalness: 0.15, roughness: 0.35, clearcoat: 0.5, emissive: 0x032e26, emissiveIntensity: 0.5 });
-  var parts = MARK_D.map(function (d) {
-    var g = new ExtrudeGeometry(markShape(d), { depth: 0.38, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.035, bevelSegments: 5, curveSegments: 1 });
-    g.translate(0, 0, -0.19); g.computeBoundingBox();
-    var c = new Vector3(); g.boundingBox.getCenter(c);
-    var mesh = new Mesh(g, [face, side]); root.add(mesh);
-    var dir = new Vector3(c.x, c.y, 0); if (dir.lengthSq() < 0.01) dir.set(0, 0, 0); else dir.normalize();
-    return { m: mesh, dir: dir };
-  });
-  // soft brand glow behind the mark
-  var gc = document.createElement('canvas'); gc.width = gc.height = 256; var gx = gc.getContext('2d');
-  var rg = gx.createRadialGradient(128, 128, 0, 128, 128, 128); rg.addColorStop(0, 'rgba(0,160,130,.45)'); rg.addColorStop(0.45, 'rgba(0,121,104,.14)'); rg.addColorStop(1, 'rgba(0,121,104,0)');
-  gx.fillStyle = rg; gx.fillRect(0, 0, 256, 256); var gt = new CanvasTexture(gc); gt.colorSpace = SRGBColorSpace;
-  var glow = new Mesh(new PlaneGeometry(6.2, 6.2), new MeshBasicMaterial({ map: gt, transparent: true, depthWrite: false }));
-  glow.position.z = -1.6; s.scene.add(glow);
+  var gm = glowMark(4.3); root.add(gm.group);
   // orbiting sparks
   var N = 70, pos = new Float32Array(N * 3), seeds = [];
   for (var k = 0; k < N; k++) seeds.push([2.9 + Math.random() * 1.1, Math.random() * Math.PI * 2, MathUtils.randFloatSpread(2.6), 0.2 + Math.random() * 0.5]);
   var pg = new BufferGeometry(); pg.setAttribute('position', new Float32BufferAttribute(pos, 3));
-  var pm = new PointsMaterial({ size: 0.07, map: glowDot(), transparent: true, depthWrite: false, blending: AdditiveBlending, color: ACC2 });
+  var pm = new PointsMaterial({ size: 0.07, map: glowDot(), transparent: true, depthWrite: false, blending: AdditiveBlending, color: 0x5ff3ff });
   s.scene.add(new Points(pg, pm));
   s.run(function (t, st) {
     var L = light();
-    face.emissiveIntensity = L ? 0.1 : 0.35; side.emissiveIntensity = L ? 0.35 : 0.6; pm.opacity = L ? 0.55 : 0.9; glow.material.opacity = L ? 0.6 : 1;
-    // the five pieces glide together as the block scrolls into view
+    pm.opacity = L ? 0.5 : 0.9; gm.glow.material.opacity = L ? 0.55 : 1;
+    // turns in from the side as the block scrolls into view, then floats
     var a = reduce ? 1 : MathUtils.smoothstep(st.prog, 0.08, 0.42), off = 1 - a;
-    parts.forEach(function (p, i) { p.m.position.set(p.dir.x * off * 1.6, p.dir.y * off * 1.6, off * (i % 2 ? 1.2 : -1.2)); p.m.rotation.z = off * (i % 2 ? 0.25 : -0.25); });
-    root.rotation.y = st.ptr.x * 0.35 + Math.sin(t * 0.45) * 0.18;
-    root.rotation.x = -st.ptr.y * 0.2 + Math.sin(t * 0.35) * 0.05;
-    root.position.y = Math.sin(t * 0.9) * 0.08;
+    root.rotation.y = off * -1.3 + st.ptr.x * 0.35 + Math.sin(t * 0.45) * 0.22;
+    root.rotation.x = -st.ptr.y * 0.2 + Math.sin(t * 0.35) * 0.06;
+    root.position.y = Math.sin(t * 0.9) * 0.08; root.position.z = -off * 2;
+    root.scale.setScalar(0.85 + a * 0.15);
     for (var k = 0; k < N; k++) { var sd = seeds[k], an = sd[1] + t * sd[3] * 0.4; pos[k * 3] = Math.cos(an) * sd[0]; pos[k * 3 + 1] = sd[2] + Math.sin(t + k) * 0.05; pos[k * 3 + 2] = Math.sin(an) * sd[0] * 0.6 - 0.8; }
     pg.attributes.position.needsUpdate = true;
   });

@@ -14,3 +14,27 @@ export function markShape(d) {
   }
   return sh;
 }
+
+// The original glowing ZMARKET mark (the logo in the site header), built as a stack of image layers:
+// the front layer is the artwork itself, the layers behind it are tinted darker, so it reads as a solid,
+// extruded object when it turns. Returns { group, front, layers, glow }.
+import { Group, Mesh, PlaneGeometry, MeshBasicMaterial, TextureLoader, SRGBColorSpace, AdditiveBlending, CanvasTexture, Color, DoubleSide } from 'three';
+export function glowMark(height, onReady) {
+  var group = new Group(), W = height * 382 / 323, layers = [];
+  var tex = new TextureLoader().load('/img/zmarket-mark-glow.webp', function () { if (onReady) onReady(); });
+  tex.colorSpace = SRGBColorSpace; tex.anisotropy = 8;
+  var geo = new PlaneGeometry(W, height), N = 14, depth = height * 0.075;
+  for (var i = N; i >= 0; i--) {
+    var k = i / N;
+    var mat = new MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, side: DoubleSide, toneMapped: false, alphaTest: i ? 0.35 : 0.02,
+      color: i ? new Color().setRGB(0.05 + 0.12 * (1 - k), 0.32 + 0.22 * (1 - k), 0.36 + 0.24 * (1 - k)) : new Color(1, 1, 1) });
+    var m = new Mesh(geo, mat); m.position.z = -k * depth; m.renderOrder = N - i; group.add(m); layers.push(m);
+  }
+  // soft cyan halo behind
+  var c = document.createElement('canvas'); c.width = c.height = 256; var x = c.getContext('2d');
+  var g = x.createRadialGradient(128, 128, 0, 128, 128, 126); g.addColorStop(0, 'rgba(60,230,240,.38)'); g.addColorStop(0.45, 'rgba(30,170,200,.1)'); g.addColorStop(1, 'rgba(30,170,200,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256); var gt = new CanvasTexture(c); gt.colorSpace = SRGBColorSpace;
+  var glow = new Mesh(new PlaneGeometry(height * 1.7, height * 1.7), new MeshBasicMaterial({ map: gt, transparent: true, depthWrite: false, toneMapped: false }));
+  glow.position.z = -depth - 0.4; glow.renderOrder = -1; group.add(glow);
+  return { group: group, front: layers[layers.length - 1], layers: layers, glow: glow };
+}
