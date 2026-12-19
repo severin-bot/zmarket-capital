@@ -4,18 +4,22 @@
 (function(){
   if(window.__zcChat) return; window.__zcChat=1;
   var API='https://phpcxwmbxoqvvbsyfqpq.supabase.co/functions/v1/website-chat';
+  var LEAD='https://phpcxwmbxoqvvbsyfqpq.supabase.co/functions/v1/website-lead';
   var lang=(document.documentElement.lang||'en').slice(0,2); if(['en','de','es'].indexOf(lang)<0) lang='en';
   var pre=lang==='en'?'':'/'+lang;
   var T={
     en:{open:'Ask our assistant',title:'ZMarket Capital assistant',sub:'AI · answers from this website',hello:'Hello! I can answer questions about our white-label prediction market platform: launch models, features, compliance and how to get started. What would you like to know?',
         chips:['What do you offer?','Integrated or standalone?','Which operators is it for?','How does a launch work?'],ph:'Type your question…',send:'Send',demo:'Book a demo',close:'Close chat',reset:'New chat',
-        note:'AI answers can be wrong. Please don’t share sensitive data.',privacy:'Privacy',limit:'You have reached the message limit for now. Please email us at info@zmarket.ai or book a demo.',err:'Sorry, the assistant is not available right now. Please email us at info@zmarket.ai or book a demo.',typing:'Assistant is typing'},
+        note:'AI answers can be wrong. Please don’t share sensitive data.',privacy:'Privacy',limit:'You have reached the message limit for now. Please email us at info@zmarket.ai or book a demo.',err:'Sorry, the assistant is not available right now. Please email us at info@zmarket.ai or book a demo.',typing:'Assistant is typing',
+        off:'Our AI assistant is not available right now. Leave your name and email and our team will answer your question by email.',fn:'Your name',fe:'Work email',fs:'Send question',fok:'Thank you! We have received your question and will reply to {e} shortly.',ferr:'That did not work. Please check your name and email, or write to info@zmarket.ai.'},
     de:{open:'Fragen Sie unseren Assistenten',title:'ZMarket-Capital-Assistent',sub:'KI · Antworten aus dieser Website',hello:'Hallo! Ich beantworte Ihre Fragen zu unserer White-Label-Plattform für Prognosemärkte: Startmodelle, Funktionen, Compliance und der Weg zum Start. Was möchten Sie wissen?',
         chips:['Was bieten Sie an?','Integriert oder eigenständig?','Für welche Anbieter?','Wie läuft ein Start ab?'],ph:'Ihre Frage …',send:'Senden',demo:'Demo buchen',close:'Chat schließen',reset:'Neuer Chat',
-        note:'KI-Antworten können Fehler enthalten. Bitte teilen Sie keine sensiblen Daten.',privacy:'Datenschutz',limit:'Sie haben das Nachrichtenlimit vorerst erreicht. Schreiben Sie uns gern an info@zmarket.ai oder buchen Sie eine Demo.',err:'Der Assistent ist gerade nicht erreichbar. Schreiben Sie uns gern an info@zmarket.ai oder buchen Sie eine Demo.',typing:'Assistent schreibt'},
+        note:'KI-Antworten können Fehler enthalten. Bitte teilen Sie keine sensiblen Daten.',privacy:'Datenschutz',limit:'Sie haben das Nachrichtenlimit vorerst erreicht. Schreiben Sie uns gern an info@zmarket.ai oder buchen Sie eine Demo.',err:'Der Assistent ist gerade nicht erreichbar. Schreiben Sie uns gern an info@zmarket.ai oder buchen Sie eine Demo.',typing:'Assistent schreibt',
+        off:'Unser KI-Assistent ist gerade nicht verfügbar. Hinterlassen Sie Ihren Namen und Ihre E-Mail-Adresse, dann beantwortet unser Team Ihre Frage per E-Mail.',fn:'Ihr Name',fe:'Geschäftliche E-Mail',fs:'Frage senden',fok:'Vielen Dank! Wir haben Ihre Frage erhalten und antworten Ihnen in Kürze an {e}.',ferr:'Das hat nicht geklappt. Bitte prüfen Sie Name und E-Mail oder schreiben Sie an info@zmarket.ai.'},
     es:{open:'Pregunte a nuestro asistente',title:'Asistente de ZMarket Capital',sub:'IA · respuestas de este sitio web',hello:'¡Hola! Respondo a sus preguntas sobre nuestra plataforma de mercados de predicción de marca blanca: modelos de lanzamiento, funciones, cumplimiento y cómo empezar. ¿Qué le gustaría saber?',
         chips:['¿Qué ofrecen?','¿Integrado o independiente?','¿Para qué operadores?','¿Cómo es un lanzamiento?'],ph:'Escriba su pregunta…',send:'Enviar',demo:'Solicitar demo',close:'Cerrar chat',reset:'Nuevo chat',
-        note:'Las respuestas de la IA pueden contener errores. No comparta datos sensibles.',privacy:'Privacidad',limit:'Ha alcanzado el límite de mensajes por ahora. Escríbanos a info@zmarket.ai o solicite una demo.',err:'El asistente no está disponible ahora mismo. Escríbanos a info@zmarket.ai o solicite una demo.',typing:'El asistente está escribiendo'}
+        note:'Las respuestas de la IA pueden contener errores. No comparta datos sensibles.',privacy:'Privacidad',limit:'Ha alcanzado el límite de mensajes por ahora. Escríbanos a info@zmarket.ai o solicite una demo.',err:'El asistente no está disponible ahora mismo. Escríbanos a info@zmarket.ai o solicite una demo.',typing:'El asistente está escribiendo',
+        off:'Nuestro asistente de IA no está disponible ahora mismo. Deje su nombre y su correo y nuestro equipo responderá a su pregunta por correo.',fn:'Su nombre',fe:'Correo profesional',fs:'Enviar pregunta',fok:'¡Gracias! Hemos recibido su pregunta y le responderemos en breve a {e}.',ferr:'No ha funcionado. Revise su nombre y correo o escríbanos a info@zmarket.ai.'}
   }[lang];
   var KEY='zmc-chat', st={open:false,msgs:[]};
   try{ var s=JSON.parse(sessionStorage.getItem(KEY)||'null'); if(s&&Array.isArray(s.msgs)) st=s; }catch(e){}
@@ -39,6 +43,8 @@
   '.zc-m.u{align-self:flex-end;background:var(--accent,#3ee0a8);color:#04130d;border-bottom-right-radius:4px}'+
   '.zc-m p+p,.zc-m p+ul,.zc-m ul+p{margin-top:7px}.zc-m ul{padding-left:18px}.zc-m li{margin:2px 0}.zc-m a{color:var(--accent,#3ee0a8);font-weight:600}.zc-m.u a{color:inherit}'+
   '.zc-m.err{border-color:rgba(255,107,107,.45)}'+
+  '.zc-lf{display:flex;flex-direction:column;gap:7px;margin-top:9px}.zc-lf input{background:var(--bg2,#0b1019);color:var(--text,#eef2f8);border:1px solid var(--line2,#2a3549);border-radius:10px;padding:9px 11px;font:14px Inter,system-ui,sans-serif;outline:none}.zc-lf input:focus{border-color:var(--accent,#3ee0a8)}.zc-lf input.bad{border-color:var(--red,#ff6b6b)}'+
+  '.zc-lf button{border:0;border-radius:999px;background:var(--accent,#3ee0a8);color:#04130d;font:600 13px Inter,system-ui,sans-serif;padding:9px 14px;cursor:pointer;align-self:flex-start}.zc-lf button:disabled{opacity:.5}html[data-theme=light] .zc-lf button{color:#fff}'+
   '.zc-typing{display:flex;gap:4px;align-items:center;height:20px}.zc-typing i{width:6px;height:6px;border-radius:50%;background:var(--muted,#98a3b6);animation:zcb 1s infinite}.zc-typing i:nth-child(2){animation-delay:.15s}.zc-typing i:nth-child(3){animation-delay:.3s}'+
   '@keyframes zcb{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}'+
   '.zc-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 10px}.zc-chips button{background:transparent;border:1px solid var(--line2,#2a3549);color:var(--text,#eef2f8);border-radius:999px;padding:7px 12px;font:500 12.5px/1.2 Inter,system-ui,sans-serif;cursor:pointer}.zc-chips button:hover{border-color:var(--accent,#3ee0a8)}'+
@@ -129,8 +135,32 @@
     fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({lang:lang,page:location.pathname,messages:st.msgs.slice(-12)}),signal:ctrl?ctrl.signal:undefined})
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok||!j.reply){ var e=new Error(j.error||'x'); e.status=r.status; throw e; } return j.reply; }); })
       .then(function(rep){ t.remove(); st.msgs.push({role:'assistant',content:rep}); save(); bubble('assistant',rep); })
-      .catch(function(e){ t.remove(); bubble('assistant', e&&e.status===429?T.limit:T.err, 'err'); st.msgs.pop(); save(); ph('chat_error',{status:e&&e.status||0}); })
+      .catch(function(e){ t.remove(); ph('chat_error',{status:e&&e.status||0});
+        if(e&&e.status===429){ bubble('assistant',T.limit,'err'); st.msgs.pop(); save(); }
+        else { st.msgs.pop(); save(); pending.push(text); offline(); } })
       .then(function(){ clearTimeout(timer); busy=false; send.disabled=false; if(window.matchMedia('(min-width:641px)').matches) ta.focus(); });
+  }
+  // While the AI cannot answer, questions are sent to the team as a lead (website-lead, kind "question").
+  var pending=[], me={name:'',email:''};
+  try{ var mm=JSON.parse(sessionStorage.getItem(KEY+'-me')||'null'); if(mm) me=mm; }catch(e){}
+  function offline(){
+    var d=bubble('assistant',T.off); var f=document.createElement('form'); f.className='zc-lf'; f.noValidate=true;
+    var n=document.createElement('input'); n.name='name'; n.autocomplete='name'; n.placeholder=T.fn; n.setAttribute('aria-label',T.fn); n.maxLength=120; n.value=me.name;
+    var em=document.createElement('input'); em.name='email'; em.type='email'; em.autocomplete='email'; em.placeholder=T.fe; em.setAttribute('aria-label',T.fe); em.maxLength=200; em.value=me.email;
+    var hp=document.createElement('input'); hp.name='website'; hp.tabIndex=-1; hp.autocomplete='off'; hp.style.display='none';
+    var b=document.createElement('button'); b.type='submit'; b.textContent=T.fs;
+    f.appendChild(n); f.appendChild(em); f.appendChild(hp); f.appendChild(b); d.appendChild(f); log.scrollTop=log.scrollHeight;
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var nb=n.value.trim().length<2, eb=!/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i.test(em.value.trim());
+      n.classList.toggle('bad',nb); em.classList.toggle('bad',eb); if(nb){ n.focus(); return; } if(eb){ em.focus(); return; }
+      b.disabled=true; me={name:n.value.trim(),email:em.value.trim()}; try{ sessionStorage.setItem(KEY+'-me',JSON.stringify(me)); }catch(e){}
+      var qs=pending.slice(); 
+      fetch(LEAD,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:'question',name:me.name,email:me.email,topic:'Chat question',message:qs.map(function(x){return '- '+x;}).join('\n').slice(0,3000),website:hp.value,lang:lang,page:location.pathname})})
+        .then(function(r){ if(!r.ok) throw r; pending=[]; f.remove(); bubble('assistant',T.fok.replace('{e}',me.email)); ph('chat_question_sent',{lang:lang}); })
+        .catch(function(){ b.disabled=false; bubble('assistant',T.ferr,'err'); });
+    });
+    if(window.matchMedia('(min-width:641px)').matches) (me.name?em:n).focus();
   }
   function grow(){ ta.style.height='auto'; ta.style.height=Math.min(ta.scrollHeight,110)+'px'; }
   function setOpen(o,user){
