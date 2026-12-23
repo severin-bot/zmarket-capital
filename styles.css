@@ -1106,3 +1106,9 @@ html[data-theme=light] .ann-cd em{color:#0f7a5c}
 .pb-l{color:var(--accent);font-weight:600;font-size:14.5px;white-space:nowrap}
 html[data-theme=light] .pb-l,html[data-theme=light] .pc-ic,html[data-theme=light] .pb-ic{color:#0f7a5c}
 @media(max-width:860px){.partner-grid{grid-template-columns:1fr}.partner-band{flex-wrap:wrap}.pb-l{width:100%}}
+
+/* LinkedIn footer link */
+.foot .foot-social{margin-top:14px}
+.foot-social a{display:inline-flex;align-items:center;gap:8px;font-weight:600;opacity:.85}
+.foot-social a:hover{opacity:1}
+.foot-social svg{width:18px;height:18px;fill:currentColor}
