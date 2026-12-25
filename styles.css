@@ -3,7 +3,7 @@
 
 :root{
   --bg:#070a11;--bg2:#0b1019;--panel:#0f1521;--panel2:#131b2a;--line:#1e2738;--line2:#2a3549;
-  --text:#eef2f8;--muted:#98a3b6;--dim:#6b768a;
+  --text:#eef2f8;--muted:#98a3b6;--dim:#8591a5;
   --accent:#3ee0a8;--accent2:#5cf2bf;--accent3:#1fa37a;--gold:#e9c46a;--red:#ff6b6b;
   --radius:16px;
 }
@@ -159,10 +159,11 @@ a.contact-card:hover{border-color:rgba(62,224,168,.45);transform:translateY(-4px
 /* footer */
 footer.site{border-top:1px solid var(--line);padding:70px 0 40px;margin-top:120px;color:var(--muted);font-size:14px;background:var(--bg2)}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px}
-.foot h4{color:var(--text);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;font-weight:600}
+.foot h3{font-family:inherit;line-height:1.65;color:var(--text);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;font-weight:600}
 .foot ul{list-style:none}
-.foot li{padding:5px 0}
+.foot li{padding:1px 0}
 .foot a{text-decoration:none}
+.foot li a{display:inline-block;padding:4px 0}
 .foot a:hover{color:var(--text)}
 .foot p{margin-top:16px;max-width:360px}
 .legal-line{border-top:1px solid var(--line);margin-top:50px;padding-top:26px;font-size:12.5px;color:var(--dim);display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
@@ -310,7 +311,7 @@ footer.site{border-top:1px solid var(--line);padding:70px 0 40px;margin-top:120p
 .bf-items .ic svg{width:18px;height:18px}
 .map-card{margin-top:50px;border:1px solid var(--line2);border-radius:24px;padding:30px 30px 18px;background:radial-gradient(ellipse at 30% 0%,#0f2133,#0a0f19 70%);position:relative;overflow:hidden}
 .worldmap{width:100%;height:auto}
-.worldmap .land circle{fill:#2b3a52}
+.worldmap .land path{fill:none;stroke:#2b3a52;stroke-width:2.5;stroke-linecap:round}
 .worldmap .arc{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-opacity:.55;stroke-dasharray:4 5;animation:dash 6s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-90}}
 .worldmap .pt{fill:var(--accent2)}
@@ -353,7 +354,7 @@ html[data-theme=light] .theme-btn .moon{display:none}
 /* ===== light theme ===== */
 html[data-theme=light]{
   --bg:#f6f8fb;--bg2:#eef2f7;--panel:#ffffff;--panel2:#ffffff;--line:#e1e6ee;--line2:#cfd7e3;
-  --text:#0e1726;--muted:#4a5568;--dim:#7a8597;--accent:#14b886;--accent2:#0f9e74;--accent3:#0b7d5c;--red:#e04848;
+  --text:#0e1726;--muted:#4a5568;--dim:#5d687b;--accent:#14b886;--accent2:#0f9e74;--accent3:#0b7d5c;--red:#e04848;
 }
 html[data-theme=light] body{background:var(--bg)}
 html[data-theme=light] header.site.scrolled{background:rgba(246,248,251,.88)}
@@ -369,7 +370,7 @@ html[data-theme=light] .odds .no{background:rgba(224,72,72,.08)}
 html[data-theme=light] .about-art{background:radial-gradient(circle at 30% 20%,#dff3ec 0%,#eef4fa 60%,#f6f8fb 100%)}
 html[data-theme=light] .about-art .tag{background:rgba(255,255,255,.85)}
 html[data-theme=light] .map-card{background:radial-gradient(ellipse at 30% 0%,#e6f4ef,#ffffff 70%)}
-html[data-theme=light] .worldmap .land circle{fill:#c4cfdd}
+html[data-theme=light] .worldmap .land path{stroke:#c4cfdd}
 html[data-theme=light] .benefit{background:rgba(20,184,134,.07)}
 html[data-theme=light] .cta-band{background:linear-gradient(120deg,#e3f6ef,#eaf1fb 60%,#f2f5fb);border-color:rgba(20,184,134,.35)}
 html[data-theme=light] .step .n{-webkit-text-stroke:1px #b8c3d3}
@@ -1112,3 +1113,12 @@ html[data-theme=light] .pb-l,html[data-theme=light] .pc-ic,html[data-theme=light
 .foot-social a{display:inline-flex;align-items:center;gap:8px;font-weight:600;opacity:.85}
 .foot-social a:hover{opacity:1}
 .foot-social svg{width:18px;height:18px;fill:currentColor}
+
+/* small screens: long German/Spanish words never push the page sideways */
+.about-grid>*,.sub-grid>*{min-width:0}
+@media(max-width:760px){h1,h2,h3{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}.w3d .w,.w3d .w>i{max-width:100%}.doc h1{font-size:clamp(28px,8.4vw,44px)}}
+/* reduced motion: cards and headings stand still from the start */
+@media(prefers-reduced-motion:reduce){.reveal.reveal.reveal:not(.in){opacity:1;transform:none}}
+.mini{min-width:0}@media(max-width:400px){.mini{padding:14px 12px}}
+.s3d-img{position:absolute;inset:8% 0;width:100%;height:84%;object-fit:contain}
+html[data-theme=light] .brand span{color:var(--accent3)}

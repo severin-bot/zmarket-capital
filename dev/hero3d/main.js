@@ -13,7 +13,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
   var box = document.querySelector('.hero .hv');
   if (!box || box.dataset.h3d) return;
   box.dataset.h3d = '1';
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.ZMC_STILL || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var small = window.innerWidth < 760;
 
   var canvas = document.createElement('canvas');
@@ -167,13 +167,16 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // ----- loop -----
-  var t0 = performance.now(), running = false, visible = true, raf = 0;
+  var t0 = performance.now(), running = false, visible = true, raf = 0, still = false, sN = 0, sLast = 0, sSum = 0;
   var light = function () { return document.documentElement.getAttribute('data-theme') === 'light'; };
   var COARSE30 = window.matchMedia && matchMedia('(pointer:coarse)').matches, lastF = 0; // phones: ~30 fps saves battery and keeps scrolling smooth
   function frame(now) {
     if (COARSE30 && now - lastF < 30) { if (running) raf = requestAnimationFrame(frame); return; } lastF = now;
     raf = 0;
-    var t = (now - t0) / 1000;
+    // graphics too slow (under ~12 fps over 30 frames): lower the resolution once, then keep a still picture
+    var sd = now - sLast; sLast = now;
+    if (sd > 1000) sN = sSum = 0; else if (++sN > 10) { sSum += sd; if (sN === 40) { if (sSum / 30 > 80) { if (renderer.getPixelRatio() > 1) renderer.setPixelRatio(1); else { still = true; running = false; } } sN = sSum = 0; } }
+    var t = still ? 6 : (now - t0) / 1000;
     var intro = reduce ? 1 : MathUtils.clamp((t - 0.25) / 1.7, 0, 1);
     var e = 1 - Math.pow(1 - intro, 3);
     // lid opens from almost closed to ~104 degrees
@@ -210,7 +213,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
     renderer.render(scene, camera);
     if (running) raf = requestAnimationFrame(frame);
   }
-  function start() { if (!running && visible && !document.hidden) { running = true; raf = requestAnimationFrame(frame); } }
+  function start() { if (!still && !running && visible && !document.hidden) { running = true; raf = requestAnimationFrame(frame); } }
   function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(box);

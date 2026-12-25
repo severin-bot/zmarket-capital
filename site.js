@@ -7,7 +7,7 @@
   function setMenu(o){
     if(!mb||!mp) return;
     h.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o?'true':'false');
-    mp.setAttribute('aria-hidden', o?'false':'true'); document.body.classList.toggle('noscroll', o);
+    mp.setAttribute('aria-hidden', o?'false':'true'); mp.inert=!o; document.body.classList.toggle('noscroll', o);
   }
   if(mb){ mb.addEventListener('click', function(){ setMenu(!h.classList.contains('menu-open')); }); }
   if(mp){ mp.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); }); }

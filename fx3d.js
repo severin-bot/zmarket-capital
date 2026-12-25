@@ -9,6 +9,9 @@ var mq=window.matchMedia?function(q){return window.matchMedia(q).matches;}:funct
 var REDUCE=mq('(prefers-reduced-motion: reduce)');
 var FINE=mq('(hover:hover) and (pointer:fine)');
 var SMALL=window.innerWidth<760;
+/* no graphics hardware (remote desktops, old office PCs, test tools): draw still pictures instead of animating, so the page stays responsive */
+var SOFT=(function(){try{var g=document.createElement('canvas').getContext('webgl',{failIfMajorPerformanceCaveat:true});if(!g)return true;var i=g.getExtension('WEBGL_debug_renderer_info'),soft=/swiftshader|llvmpipe|softpipe|basic render|software/i.test(g.getParameter(i?i.UNMASKED_RENDERER_WEBGL:g.RENDERER)||'');var x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext();return soft;}catch(e){return true;}})();
+var STILL=REDUCE||SOFT;window.ZMC_STILL=STILL;
 function light(){return root.getAttribute('data-theme')==='light';}
 function ctx(c){var o={alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'low-power'};try{return c.getContext('webgl',o)||c.getContext('experimental-webgl',o);}catch(e){return null;}}
 function program(gl,vs,fs){
@@ -21,13 +24,15 @@ function uniforms(gl,p,names){var u={};names.forEach(function(n){u[n]=gl.getUnif
 function buffer(gl,p,name,data,size){var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);var l=gl.getAttribLocation(p,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0);}
 /* run a render loop only while the canvas is on screen and the tab is visible */
 function loop(el,frame){
-  var on=false,vis=true,raf=0,t0=performance.now();
-  function tick(now){raf=0;frame((now-t0)/1000);if(on&&vis&&!REDUCE){raf=requestAnimationFrame(tick);}}
+  var on=false,vis=true,raf=0,t0=performance.now(),still=STILL,n=0,last=0,sum=0;
+  /* graphics too slow (under ~12 frames per second over 30 frames): keep the last picture and stop animating */
+  function slow(now){var d=now-last;last=now;if(d>1000){n=sum=0;return;}n++;if(n>10)sum+=d;if(n===40){if(sum/30>80)still=true;n=sum=0;}}
+  function tick(now){raf=0;slow(now);frame((now-t0)/1000);if(on&&vis&&!still){raf=requestAnimationFrame(tick);}}
   function kick(){if(!raf&&on&&vis){raf=requestAnimationFrame(tick);}}
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){on=es[0].isIntersecting;kick();},{rootMargin:'100px'}).observe(el);}else{on=true;}
   document.addEventListener('visibilitychange',function(){vis=!document.hidden;kick();});
   var first=true;
-  return {kick:function(){if(first||REDUCE){first=false;frame(REDUCE?4:0);}if(!REDUCE){kick();}}};
+  return {kick:function(){if(first||still){first=false;frame(STILL?4:still?(performance.now()-t0)/1000:0);}if(!still){kick();}}};
 }
 function fit(c,gl,cap){var d=Math.min(window.devicePixelRatio||1,cap),w=Math.round(c.clientWidth*d),h=Math.round(c.clientHeight*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h;gl.viewport(0,0,w,h);}return d;}
 
@@ -244,14 +249,16 @@ function init(){
   var lite=nc.saveData||/(^|-)2g$/.test(nc.effectiveType||'')||(coarse&&!ios&&((navigator.hardwareConcurrency||8)<6||(navigator.deviceMemory||8)<4));
   if(lite)document.documentElement.classList.add('lite3d');
   var hv=document.querySelector('.hero .hv');
-  if(hv&&!lite){
+  if(hv&&!lite&&!SOFT){
     var h3=false;function load3d(){if(h3)return;h3=true;var sc=document.createElement('script');sc.src='/hero3d.js';sc.async=true;document.body.appendChild(sc);}
     /* touch devices: load the 3D scene on the first touch or scroll so the first paint stays fast; mouse devices: once the page is idle */
     if(matchMedia('(pointer:coarse)').matches){['touchstart','scroll','pointerdown'].forEach(function(ev){addEventListener(ev,load3d,{once:true,passive:true});});}
     else{near(hv,load3d);}
   }
   var s3=document.querySelectorAll('.s3d[data-scene]');
-  if(s3.length&&!lite){
+  /* without graphics hardware a single 3D picture takes seconds: show the glowing logo image instead */
+  if(SOFT&&!lite){[].forEach.call(s3,function(el){if(!el.closest('.sub-grid'))return;var im=new Image();im.src='/img/zmarket-mark-glow.webp';im.alt='';im.className='s3d-img';el.appendChild(im);});}
+  if(s3.length&&!lite&&!SOFT){
     var l3=false;function loadS(){if(l3)return;l3=true;var sc=document.createElement('script');sc.src='/scenes3d.js';sc.async=true;document.body.appendChild(sc);}
     if(matchMedia('(pointer:coarse)').matches){['touchstart','scroll','pointerdown'].forEach(function(ev){addEventListener(ev,loadS,{once:true,passive:true});});}
     else{[].forEach.call(s3,function(el){near(el,loadS);});}

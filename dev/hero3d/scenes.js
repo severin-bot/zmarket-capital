@@ -12,7 +12,7 @@ import { glowMark } from './mark.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 var ACC = 0x3ee0a8, ACC2 = 0x5cf2bf, BLUE = 0x6b7cff;
-var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var reduce = window.ZMC_STILL || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 var light = function () { return document.documentElement.getAttribute('data-theme') === 'light'; };
 var texts = function (sel) { return [].map.call(document.querySelectorAll(sel), function (e) { return e.textContent.trim(); }); };
 
@@ -60,16 +60,19 @@ function stage(el, camPos, look) {
   addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); ptr.set(MathUtils.clamp((e.clientX - r.left) / r.width * 2 - 1, -1.5, 1.5), MathUtils.clamp((e.clientY - r.top) / r.height * 2 - 1, -1.5, 1.5)); }, { passive: true });
   function prog() { var r = el.getBoundingClientRect(), vh = innerHeight; return MathUtils.clamp((vh - r.top) / (vh + r.height), 0, 1); }
   var st = { renderer: renderer, scene: scene, camera: camera, ptr: ptrS, el: el, prog: 0 };
-  var t0 = performance.now(), running = false, visible = true, raf = 0, upd = null;
+  var t0 = performance.now(), running = false, visible = true, raf = 0, upd = null, still = false, sN = 0, sLast = 0, sSum = 0;
   var COARSE30 = window.matchMedia && matchMedia('(pointer:coarse)').matches, lastF = 0; // phones: ~30 fps saves battery and keeps scrolling smooth
   function frame(now) {
     if (COARSE30 && now - lastF < 30) { if (running) raf = requestAnimationFrame(frame); return; } lastF = now;
+    // graphics too slow (under ~12 fps over 30 frames): lower the resolution once, then keep a still picture
+    var sd = now - sLast; sLast = now;
+    if (sd > 1000) sN = sSum = 0; else if (++sN > 10) { sSum += sd; if (sN === 40) { if (sSum / 30 > 80) { if (renderer.getPixelRatio() > 1) renderer.setPixelRatio(1); else { still = true; running = false; } } sN = sSum = 0; } }
     raf = 0; var t = (now - t0) / 1000; ptrS.lerp(ptr, 0.06); st.prog += (prog() - st.prog) * 0.08;
     if (upd) upd(reduce ? 2.5 : t, st);
     renderer.toneMappingExposure = light() ? 1.15 : 1.05;
     renderer.render(scene, camera); if (running) raf = requestAnimationFrame(frame);
   }
-  function start() { if (!running && visible && !document.hidden) { running = true; raf = requestAnimationFrame(frame); } }
+  function start() { if (!still && !running && visible && !document.hidden) { running = true; raf = requestAnimationFrame(frame); } }
   function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(el);
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
